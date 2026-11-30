@@ -1,6 +1,6 @@
 {
     'name': 'Mariwan - Order Form',
-    'version': '20.0.1.4.1',
+    'version': '20.0.1.5.0',
     'category': 'Sales/Sales',
     'summary': 'Customer request Order Form: real-time availability, shortage flag, reservations, '
                'manual import / drop-ship POs, landed cost based pricing',
@@ -29,6 +29,7 @@ credit limit, lock dates, approvals, reports).
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
         'data/ir_cron_data.xml',
+        'data/stock_report_data.xml',
         'wizard/mariwan_availability_popup_views.xml',
         'wizard/mariwan_reservation_reassign_views.xml',
         'wizard/mariwan_reserved_detail_views.xml',
@@ -36,6 +37,7 @@ credit limit, lock dates, approvals, reports).
         'views/mariwan_order_form_line_views.xml',
         'views/mariwan_reservation_views.xml',
         'views/stock_category_report_views.xml',
+        'views/stock_report_views.xml',
         'views/product_views.xml',
         'views/res_partner_views.xml',
         'views/purchase_order_views.xml',

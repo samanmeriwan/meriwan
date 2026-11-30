@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock report sections for the client's vendors (more can be ticked on the vendor, Purchase tab) -->
+    <function model="res.partner" name="_mariwan_setup_stock_sections" eval="[['Powerstop', 'Power Stop', 'ABRO Industries', 'ABRO']]"/>
+</odoo>

@@ -20,3 +20,4 @@ access_reservation_reassign_manager,Reservation re-assign,mariwan.reservation.re
 access_landed_cost_accountant,Landed Cost: accountant,stock.landed.cost,group_accountant,crud,
 access_landed_cost_lines_accountant,Landed Cost Lines: accountant,stock.landed.cost.lines,group_accountant,crud,
 access_valuation_adjustment_accountant,Valuation Adjustment: accountant,stock.valuation.adjustment.lines,group_accountant,crud,
+access_stock_group_user,Stock report vendor / category: internal users read,mariwan.stock.group,base.group_user,r,

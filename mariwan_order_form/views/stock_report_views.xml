@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client request: Inventory > Reporting > Stock shows each vendor separately with its categories -->
+    <record id="product_search_form_view_stock_report_mariwan" model="ir.ui.view">
+        <field name="name">product.product.search.stock.report.mariwan</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_search_form_view_stock_report"/>
+        <field name="arch" type="xml">
+            <filter name="real_stock_negative" position="after">
+                <filter name="mariwan_below_min" string="Below Minimum Stock" domain="[('mariwan_below_min', '=', True)]"/>
+            </filter>
+            <xpath expr="//searchpanel/field[@name='categ_id']" position="before">
+                <field name="mariwan_stock_group_id" string="Vendor" icon="local_shipping" enable_counters="1" expand="1" depth="2"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

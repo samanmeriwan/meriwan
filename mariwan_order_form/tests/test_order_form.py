@@ -357,6 +357,27 @@ class TestMariwanOrderForm(TransactionCase):
                 self.assertAlmostEqual(sum(lines.filtered(lambda l: l.account_id == account).mapped('balance')), 0.0)
             self.assertEqual((order.mariwan_payment_status, order.mariwan_amount_paid), ('not_paid', 0.0))
 
+    def test_stock_report_vendor_sections(self):
+        abro = self.env['res.partner'].create({'name': 'ABRO Test', 'supplier_rank': 1})
+        abro.mariwan_stock_section = True
+        Group = self.env['mariwan.stock.group']
+        root = Group.search([('partner_id', '=', abro.id), ('categ_id', '=', False)])
+        self.assertEqual(root.name, 'ABRO TEST')  # shown before ABRO has products
+        product = self.env['product.product'].create({
+            'name': 'Abro part', 'is_storable': True, 'categ_id': self.categ.id,
+            'seller_ids': [Command.create({'partner_id': abro.id, 'price': 5.0})]})
+        node = product.mariwan_stock_group_id
+        self.assertEqual((node.partner_id, node.categ_id, node.parent_id), (abro, self.categ, root))
+        other = self.env['product.category'].create({'name': 'Sprays'})
+        product.categ_id = other
+        self.assertEqual(product.mariwan_stock_group_id.categ_id, other)
+        self.assertFalse(self.product.mariwan_stock_group_id)  # vendor without a section
+        found = self.env['product.product'].search([('mariwan_stock_group_id', 'child_of', root.id)])
+        self.assertEqual(found, product)
+        panel = self.env['product.product'].search_panel_select_range(
+            'mariwan_stock_group_id', enable_counters=True, expand=True, search_domain=[('is_storable', '=', True)])
+        self.assertIn(root.id, [v['id'] for v in panel['values']])
+
     def test_credit_limit_block(self):
         form = self._form(self.credit_customer, 6)  # 6 x 230 = 1380 > 1000
         form.action_check_availability()

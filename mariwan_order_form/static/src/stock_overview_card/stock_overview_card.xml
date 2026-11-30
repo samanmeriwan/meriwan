@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mariwan_order_form.StockKanbanRenderer" t-inherit="web.KanbanRenderer" t-inherit-mode="primary">
+        <xpath expr="//t[@t-foreach='this.getGroupsOrRecords()']" position="before">
+            <article t-if="!this.props.list.isGrouped" class="o_card_record d-flex o_kanban_record flex-grow-1 flex-md-shrink-1 flex-shrink-0 o_mariwan_stock_card">
+                <div class="px-2">
+                    <a href="#" class="fw-bold fs-4" t-on-click.prevent="() => this.mariwanOpenStock()">Stock</a>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <button class="btn btn-primary" t-on-click="() => this.mariwanOpenStock()">
+                                <t t-esc="this.mariwanStock.inStock"/> In Stock
+                            </button>
+                        </div>
+                        <div class="col-6 stock-overview-links">
+                            <div t-if="this.mariwanStock.belowMin" class="row">
+                                <a href="#" class="col-8 offset-4 pe-0 text-truncate"
+                                   t-on-click.prevent="() => this.mariwanOpenStock('mariwan_below_min')">
+                                    <div class="row">
+                                        <span class="col-6">Low Stock</span>
+                                        <span class="col-2 text-end" t-esc="this.mariwanStock.belowMin"/>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </xpath>
+    </t>
+</templates>
