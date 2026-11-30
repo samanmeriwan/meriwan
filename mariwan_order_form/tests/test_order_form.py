@@ -376,6 +376,15 @@ class TestMariwanOrderForm(TransactionCase):
         self.assertEqual(found, product)
         panel = self.env['product.product'].search_panel_select_range(
             'mariwan_stock_group_id', enable_counters=True, expand=True, search_domain=[('is_storable', '=', True)])
+        listed = [v['id'] for v in panel['values']]
+        self.assertIn(root.id, listed)
+        self.assertIn(product.mariwan_stock_group_id.id, listed)
+        old_node = Group.search([('partner_id', '=', abro.id), ('categ_id', '=', self.categ.id)])
+        self.assertNotIn(old_node.id, listed)  # the category the product left is no longer listed
+        product.action_archive()
+        panel = self.env['product.product'].search_panel_select_range(
+            'mariwan_stock_group_id', enable_counters=True, expand=True, search_domain=[('is_storable', '=', True)])
+        self.assertEqual([v['id'] for v in panel['values'] if v.get('parent_id') == root.id], [])
         self.assertIn(root.id, [v['id'] for v in panel['values']])
 
     def test_credit_limit_block(self):

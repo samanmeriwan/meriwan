@@ -89,3 +89,17 @@ class ProductTemplate(models.Model):
             group = Group._mariwan_node(vendor, product.categ_id) if vendor and product.is_storable else Group
             if product.mariwan_stock_group_id != group:
                 product.mariwan_stock_group_id = group
+
+
+class ProductProduct(models.Model):
+    _inherit = 'product.product'
+
+    @api.model
+    def search_panel_select_range(self, field_name, **kwargs):
+        """Stock report panel: a category under a vendor is listed only while it has products (e.g. after a
+        product moved to another category); the vendors themselves are always listed (ABRO before its items)."""
+        result = super().search_panel_select_range(field_name, **kwargs)
+        if field_name == 'mariwan_stock_group_id' and kwargs.get('enable_counters'):
+            vendor_ids = set(self.env['mariwan.stock.group'].search([('categ_id', '=', False)]).ids)
+            result['values'] = [v for v in result['values'] if v['id'] in vendor_ids or v.get('__count')]
+        return result
