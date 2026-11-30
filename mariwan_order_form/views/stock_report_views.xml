@@ -9,7 +9,8 @@
             <filter name="real_stock_negative" position="after">
                 <filter name="mariwan_below_min" string="Below Minimum Stock" domain="[('mariwan_below_min', '=', True)]"/>
             </filter>
-            <xpath expr="//searchpanel/field[@name='categ_id']" position="before">
+            <!-- The categories are listed under each vendor: the separate Category section is replaced -->
+            <xpath expr="//searchpanel/field[@name='categ_id']" position="replace">
                 <field name="mariwan_stock_group_id" string="Vendor" icon="local_shipping" enable_counters="1" expand="1" depth="2"/>
             </xpath>
         </field>

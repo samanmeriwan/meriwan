@@ -381,6 +381,11 @@ class TestMariwanOrderForm(TransactionCase):
         self.assertIn(product.mariwan_stock_group_id.id, listed)
         old_node = Group.search([('partner_id', '=', abro.id), ('categ_id', '=', self.categ.id)])
         self.assertNotIn(old_node.id, listed)  # the category the product left is no longer listed
+        # Another filter (e.g. a search) does not hide the vendor's other categories
+        filtered = self.env['product.product'].search_panel_select_range(
+            'mariwan_stock_group_id', enable_counters=True, expand=True,
+            search_domain=[('is_storable', '=', True), ('id', '=', self.product.id)])
+        self.assertIn(product.mariwan_stock_group_id.id, [v['id'] for v in filtered['values']])
         product.action_archive()
         panel = self.env['product.product'].search_panel_select_range(
             'mariwan_stock_group_id', enable_counters=True, expand=True, search_domain=[('is_storable', '=', True)])

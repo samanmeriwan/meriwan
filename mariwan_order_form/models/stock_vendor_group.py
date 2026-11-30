@@ -96,10 +96,14 @@ class ProductProduct(models.Model):
 
     @api.model
     def search_panel_select_range(self, field_name, **kwargs):
-        """Stock report panel: a category under a vendor is listed only while it has products (e.g. after a
-        product moved to another category); the vendors themselves are always listed (ABRO before its items)."""
+        """Stock report panel: every category that has products stays listed under its vendor, whatever else is
+        filtered (counts follow the filters); a category without any product (e.g. after its only product moved)
+        is not listed. Vendors are always listed (ABRO before its items)."""
         result = super().search_panel_select_range(field_name, **kwargs)
-        if field_name == 'mariwan_stock_group_id' and kwargs.get('enable_counters'):
-            vendor_ids = set(self.env['mariwan.stock.group'].search([('categ_id', '=', False)]).ids)
-            result['values'] = [v for v in result['values'] if v['id'] in vendor_ids or v.get('__count')]
+        if field_name == 'mariwan_stock_group_id':
+            groups = self.env['mariwan.stock.group']
+            keep = set(groups.search([('categ_id', '=', False)]).ids)
+            keep.update(group.id for [group] in self.sudo()._read_group(
+                [('is_storable', '=', True), ('mariwan_stock_group_id', '!=', False)], ['mariwan_stock_group_id']))
+            result['values'] = [v for v in result['values'] if v['id'] in keep]
         return result
