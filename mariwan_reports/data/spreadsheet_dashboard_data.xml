@@ -25,4 +25,13 @@
         <field name="sequence">20</field>
         <field name="is_published">True</field>
     </record>
+    <record id="dashboard_inventory" model="spreadsheet.dashboard">
+        <field name="name">Inventory</field>
+        <field name="spreadsheet_binary_data" type="bytes" file="mariwan_reports/data/files/inventory_dashboard.json"/>
+        <field name="main_data_model_ids" eval="[(4, ref('mariwan_order_form.model_mariwan_stock_category_report'))]"/>
+        <field name="dashboard_group_id" ref="dashboard_group_mariwan"/>
+        <field name="group_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="sequence">15</field>
+        <field name="is_published">True</field>
+    </record>
 </odoo>

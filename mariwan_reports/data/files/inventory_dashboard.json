@@ -1,0 +1,1264 @@
+{
+ "version": "19.3.10",
+ "sheets": [
+  {
+   "id": "mw_inv_dashboard",
+   "name": "Dashboard",
+   "colNumber": 10,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 136
+    }
+   },
+   "merges": [],
+   "cells": {},
+   "styles": {},
+   "formats": {},
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [
+    {
+     "id": "c1000000-0000-4000-8000-000000000001",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000001",
+      "background": "",
+      "title": {
+       "text": "On Hand",
+       "align": "left",
+       "bold": true,
+       "color": "#01666B"
+      },
+      "keyValue": "Data!B2",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000002",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 144,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000002",
+      "background": "",
+      "title": {
+       "text": "Reserved",
+       "align": "left",
+       "bold": true,
+       "color": "#E8A33D"
+      },
+      "keyValue": "Data!B3",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000003",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 288,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000003",
+      "background": "",
+      "title": {
+       "text": "Free to Use",
+       "align": "left",
+       "bold": true,
+       "color": "#6AA84F"
+      },
+      "keyValue": "Data!B4",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000004",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 432,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000004",
+      "background": "",
+      "title": {
+       "text": "Incoming",
+       "align": "left",
+       "bold": true,
+       "color": "#4A86E8"
+      },
+      "keyValue": "Data!B5",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000005",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 576,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000005",
+      "background": "",
+      "title": {
+       "text": "Outgoing",
+       "align": "left",
+       "bold": true,
+       "color": "#E06666"
+      },
+      "keyValue": "Data!B6",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000006",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 720,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000006",
+      "background": "",
+      "title": {
+       "text": "Forecast",
+       "align": "left",
+       "bold": true,
+       "color": "#674EA7"
+      },
+      "keyValue": "Data!B7",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000007",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 864,
+      "y": 9
+     },
+     "width": 136,
+     "height": 101,
+     "tag": "chart",
+     "data": {
+      "type": "scorecard",
+      "chartId": "c1000000-0000-4000-8000-000000000007",
+      "background": "",
+      "title": {
+       "text": "Low Stock",
+       "align": "left",
+       "bold": true,
+       "color": "#CC0000"
+      },
+      "keyValue": "Data!B8",
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": ""
+      },
+      "baselineColorUp": "#6aa84f",
+      "baselineColorDown": "#E06666",
+      "humanize": false
+     }
+    },
+    {
+     "id": "e1000000-0000-4000-8000-000000000001",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 130
+     },
+     "width": 1000,
+     "height": 420,
+     "tag": "carousel",
+     "data": {
+      "chartDefinitions": {
+       "d1000000-0000-4000-8000-000000000001": {
+        "type": "bar",
+        "title": {},
+        "legendPosition": "top",
+        "stacked": false,
+        "aggregated": false,
+        "showValues": false,
+        "humanize": true,
+        "axesDesign": {},
+        "dataSource": {
+         "type": "range",
+         "labelRange": "ByCategory!A2:A16",
+         "dataSetsHaveTitle": true,
+         "dataSets": [
+          {
+           "dataSetId": "0",
+           "dataRange": "ByCategory!B1:B16"
+          },
+          {
+           "dataSetId": "1",
+           "dataRange": "ByCategory!D1:D16"
+          }
+         ]
+        },
+        "dataSetStyles": {
+         "0": {
+          "backgroundColor": "#01666B"
+         },
+         "1": {
+          "backgroundColor": "#6AA84F"
+         }
+        }
+       }
+      },
+      "title": {
+       "fontSize": 21,
+       "bold": true,
+       "color": "#01666B",
+       "text": "Stock by Category"
+      },
+      "items": [
+       {
+        "type": "chart",
+        "chartId": "d1000000-0000-4000-8000-000000000001",
+        "title": "Chart"
+       },
+       {
+        "type": "carouselDataView",
+        "title": "Table",
+        "rangeData": {
+         "_sheetId": "mw_inv_categ",
+         "_zone": {
+          "top": 0,
+          "left": 0,
+          "bottom": 60,
+          "right": 5
+         }
+        }
+       }
+      ],
+      "fieldMatching": {}
+     }
+    },
+    {
+     "id": "e1000000-0000-4000-8000-000000000002",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 570
+     },
+     "width": 1000,
+     "height": 420,
+     "tag": "carousel",
+     "data": {
+      "chartDefinitions": {
+       "d1000000-0000-4000-8000-000000000002": {
+        "type": "bar",
+        "title": {},
+        "legendPosition": "top",
+        "stacked": false,
+        "aggregated": false,
+        "showValues": false,
+        "humanize": true,
+        "axesDesign": {},
+        "dataSource": {
+         "type": "range",
+         "labelRange": "ByVendor!A2:A16",
+         "dataSetsHaveTitle": true,
+         "dataSets": [
+          {
+           "dataSetId": "0",
+           "dataRange": "ByVendor!B1:B16"
+          },
+          {
+           "dataSetId": "1",
+           "dataRange": "ByVendor!D1:D16"
+          }
+         ]
+        },
+        "dataSetStyles": {
+         "0": {
+          "backgroundColor": "#01666B"
+         },
+         "1": {
+          "backgroundColor": "#6AA84F"
+         }
+        }
+       }
+      },
+      "title": {
+       "fontSize": 21,
+       "bold": true,
+       "color": "#01666B",
+       "text": "Stock by Vendor"
+      },
+      "items": [
+       {
+        "type": "chart",
+        "chartId": "d1000000-0000-4000-8000-000000000002",
+        "title": "Chart"
+       },
+       {
+        "type": "carouselDataView",
+        "title": "Table",
+        "rangeData": {
+         "_sheetId": "mw_inv_vendor",
+         "_zone": {
+          "top": 0,
+          "left": 0,
+          "bottom": 20,
+          "right": 5
+         }
+        }
+       }
+      ],
+      "fieldMatching": {}
+     }
+    },
+    {
+     "id": "e1000000-0000-4000-8000-000000000003",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 1010
+     },
+     "width": 1000,
+     "height": 420,
+     "tag": "carousel",
+     "data": {
+      "chartDefinitions": {},
+      "title": {
+       "fontSize": 21,
+       "bold": true,
+       "color": "#01666B",
+       "text": "Stock by Warehouse"
+      },
+      "items": [
+       {
+        "type": "carouselDataView",
+        "title": "Table",
+        "rangeData": {
+         "_sheetId": "mw_inv_wh",
+         "_zone": {
+          "top": 0,
+          "left": 0,
+          "bottom": 20,
+          "right": 5
+         }
+        }
+       }
+      ],
+      "fieldMatching": {}
+     }
+    },
+    {
+     "id": "e1000000-0000-4000-8000-000000000004",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 1450
+     },
+     "width": 1000,
+     "height": 420,
+     "tag": "carousel",
+     "data": {
+      "chartDefinitions": {},
+      "title": {
+       "fontSize": 21,
+       "bold": true,
+       "color": "#01666B",
+       "text": "Top 50 Products (On Hand)"
+      },
+      "items": [
+       {
+        "type": "carouselDataView",
+        "title": "Table",
+        "rangeData": {
+         "_sheetId": "mw_inv_product",
+         "_zone": {
+          "top": 0,
+          "left": 0,
+          "bottom": 50,
+          "right": 5
+         }
+        }
+       }
+      ],
+      "fieldMatching": {}
+     }
+    },
+    {
+     "id": "e1000000-0000-4000-8000-000000000005",
+     "col": 0,
+     "row": 0,
+     "offset": {
+      "x": 0,
+      "y": 1890
+     },
+     "width": 1000,
+     "height": 420,
+     "tag": "carousel",
+     "data": {
+      "chartDefinitions": {},
+      "title": {
+       "fontSize": 21,
+       "bold": true,
+       "color": "#01666B",
+       "text": "Low Stock Products"
+      },
+      "items": [
+       {
+        "type": "carouselDataView",
+        "title": "Table",
+        "rangeData": {
+         "_sheetId": "mw_inv_low",
+         "_zone": {
+          "top": 0,
+          "left": 0,
+          "bottom": 50,
+          "right": 4
+         }
+        }
+       }
+      ],
+      "fieldMatching": {}
+     }
+    }
+   ],
+   "tables": [],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_data",
+   "name": "Data",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 160
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "KPI",
+    "B1": "Value",
+    "A2": "On Hand",
+    "B2": "=PIVOT.VALUE(1,\"on_hand_qty:sum\")",
+    "A3": "Reserved",
+    "B3": "=PIVOT.VALUE(1,\"reserved_qty:sum\")",
+    "A4": "Free to Use",
+    "B4": "=PIVOT.VALUE(1,\"free_qty:sum\")",
+    "A5": "Incoming",
+    "B5": "=PIVOT.VALUE(1,\"incoming_qty:sum\")",
+    "A6": "Outgoing",
+    "B6": "=PIVOT.VALUE(1,\"outgoing_qty:sum\")",
+    "A7": "Forecast",
+    "B7": "=PIVOT.VALUE(1,\"forecast_qty:sum\")",
+    "A8": "Low Stock",
+    "B8": "=PIVOT.VALUE(1,\"low_stock_count:sum\")"
+   },
+   "styles": {
+    "A1:B1": 2
+   },
+   "formats": {
+    "B2:B8": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_categ",
+   "name": "ByCategory",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 320
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(2,60,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F61": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_vendor",
+   "name": "ByVendor",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 320
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(3,20,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F21": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_wh",
+   "name": "ByWarehouse",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 320
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(4,20,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F21": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_product",
+   "name": "TopProducts",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 320
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(5,50,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F51": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_low",
+   "name": "LowStock",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 320
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(6,50,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F51": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  }
+ ],
+ "styles": {
+  "1": {
+   "bold": true
+  },
+  "2": {
+   "bold": true,
+   "textColor": "#434343"
+  }
+ },
+ "formats": {
+  "1": "#,##0"
+ },
+ "borders": {},
+ "revisionId": "START_REVISION",
+ "uniqueFigureIds": true,
+ "settings": {
+  "locale": {
+   "name": "English (US)",
+   "code": "en_US",
+   "thousandsSeparator": ",",
+   "decimalSeparator": ".",
+   "dateFormat": "mm/dd/yyyy",
+   "timeFormat": "hh:mm:ss",
+   "formulaArgSeparator": ",",
+   "weekStart": 7
+  }
+ },
+ "pivots": {
+  "a1000000-0000-4000-8000-000000000001": {
+   "type": "ODOO",
+   "domain": [],
+   "context": {},
+   "sortedColumn": null,
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "forecast_qty:sum",
+     "fieldName": "forecast_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "low_stock_count:sum",
+     "fieldName": "low_stock_count",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [],
+   "name": "Stock Totals",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "1",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000002": {
+   "type": "ODOO",
+   "domain": [],
+   "context": {},
+   "sortedColumn": {
+    "measure": "on_hand_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "categ_id"
+    }
+   ],
+   "name": "Stock by Category",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "2",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000003": {
+   "type": "ODOO",
+   "domain": [],
+   "context": {},
+   "sortedColumn": {
+    "measure": "on_hand_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "vendor_id"
+    }
+   ],
+   "name": "Stock by Vendor",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "3",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000004": {
+   "type": "ODOO",
+   "domain": [],
+   "context": {},
+   "sortedColumn": {
+    "measure": "on_hand_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "warehouse_id"
+    }
+   ],
+   "name": "Stock by Warehouse",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "4",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000005": {
+   "type": "ODOO",
+   "domain": [],
+   "context": {},
+   "sortedColumn": {
+    "measure": "on_hand_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "product_id"
+    }
+   ],
+   "name": "Top Products",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "5",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000006": {
+   "type": "ODOO",
+   "domain": [
+    [
+     "low_stock",
+     "=",
+     true
+    ]
+   ],
+   "context": {},
+   "sortedColumn": {
+    "measure": "free_qty:sum",
+    "order": "asc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "product_id"
+    }
+   ],
+   "name": "Low Stock Products",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "6",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  }
+ },
+ "pivotNextId": 7,
+ "customTableStyles": {},
+ "namedRanges": [],
+ "globalFilters": [
+  {
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001",
+   "type": "relation",
+   "label": "Product",
+   "modelName": "product.product",
+   "defaultValueDisplayNames": [],
+   "includeChildren": false
+  },
+  {
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002",
+   "type": "relation",
+   "label": "Product Category",
+   "modelName": "product.category",
+   "defaultValueDisplayNames": [],
+   "includeChildren": true
+  },
+  {
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003",
+   "type": "relation",
+   "label": "Vendor",
+   "modelName": "res.partner",
+   "defaultValueDisplayNames": [],
+   "includeChildren": false
+  },
+  {
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004",
+   "type": "relation",
+   "label": "Warehouse",
+   "modelName": "stock.warehouse",
+   "defaultValueDisplayNames": [],
+   "includeChildren": false
+  }
+ ],
+ "lists": {},
+ "listNextId": 1
+}

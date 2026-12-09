@@ -1,6 +1,6 @@
 {
     'name': 'Mariwan - Document Templates',
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.1.0',
     'category': 'Sales/Sales',
     'summary': 'Mariwan print and email templates: Order Form, reservation confirmation, '
                'drop-ship vendor instruction, landed cost sheet, No VAT additions to standard documents',
@@ -10,7 +10,7 @@ quotation, invoice, delivery slip, purchase order, payment receipt, follow-up
 statement); this module only adds what Mariwan needs on them:
 
 * Client formats: Invoice, Delivery Challan and Packing Slip (default invoice on the sales journal)
-* Dashboards (Dashboards app > Mariwan): Order Forms and Management
+* Dashboards (Dashboards app > Mariwan): Order Forms, Inventory and Management
 * Order Form print and reservation confirmation (new)
 * Drop-ship delivery instruction to the vendor (new)
 * Landed cost sheet with approval box (new)

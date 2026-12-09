@@ -169,7 +169,7 @@ class TestMariwanOrderForm(TransactionCase):
         so.action_confirm()
         self.env.flush_all()
         Report = self.env['mariwan.stock.category.report']
-        row = Report.search([('product_id', '=', self.product.id)])
+        row = Report.search([('product_id', '=', self.product.id), ('warehouse_id', '=', self.warehouse.id)])
         self.assertRecordValues(row, [{
             'categ_id': self.categ.id, 'on_hand_qty': 10, 'delivery_reserved_qty': 2, 'hold_qty': 3,
             'reserved_qty': 5, 'free_qty': 5, 'sale_value': 10 * self.product.list_price,
@@ -181,6 +181,45 @@ class TestMariwanOrderForm(TransactionCase):
                                              ['on_hand_qty:sum', 'reserved_qty:sum'])
         others = (before[0]['on_hand_qty:sum'], before[0]['reserved_qty:sum']) if before else (0, 0)
         self.assertEqual((totals[0]['on_hand_qty:sum'], totals[0]['reserved_qty:sum']), (others[0] + 10, others[1] + 5))
+
+    def test_stock_analysis_incoming_outgoing(self):
+        """Inventory dashboard figures: incoming (confirmed PO), outgoing (confirmed SO), forecast, low stock."""
+        self.product.mariwan_min_stock = 15
+        po = self.env['purchase.order'].create({
+            'partner_id': self.vendor.id,
+            'order_line': [Command.create({'product_id': self.product.id, 'product_qty': 7, 'price_unit': 200})],
+        })
+        po.button_confirm()
+        if po.state != 'purchase':
+            po.button_approve()
+        so = self.env['sale.order'].create({
+            'partner_id': self.other_customer.id,
+            'order_line': [Command.create({'product_id': self.product.id, 'product_uom_qty': 4})],
+        })
+        so.action_confirm()
+        self._form(self.cash_customer, 1).action_reserve_all()
+        self.env.flush_all()
+        Report = self.env['mariwan.stock.category.report']
+        row = Report.search([('product_id', '=', self.product.id), ('warehouse_id', '=', self.warehouse.id)])
+        self.assertRecordValues(row, [{
+            'on_hand_qty': 10, 'reserved_qty': 5, 'free_qty': 5, 'incoming_qty': 7, 'outgoing_qty': 4,
+            'forecast_qty': 10 + 7 - 4 - 1, 'low_stock': True, 'low_stock_count': 1,
+        }])
+        totals = Report.formatted_read_group([('product_id', '=', self.product.id)], [],
+                                             ['incoming_qty:sum', 'low_stock_count:sum'])
+        self.assertEqual((totals[0]['incoming_qty:sum'], totals[0]['low_stock_count:sum']), (7, 1))
+        # Receiving the PO moves the quantity from Incoming to On Hand
+        receipt = po.picking_ids
+        receipt.move_ids.quantity = 7
+        receipt.move_ids.picked = True
+        receipt.button_validate()
+        self.env.flush_all()
+        Report.invalidate_model()
+        self.assertRecordValues(row, [{'on_hand_qty': 17, 'incoming_qty': 0, 'low_stock': False,
+                                       'low_stock_count': 0}])
+        dashboard = self.env.ref('mariwan_reports.dashboard_inventory', raise_if_not_found=False)
+        if dashboard:
+            self.assertTrue(dashboard.spreadsheet_data)
 
     def test_reservation_requires_date(self):
         form = self._form(self.cash_customer, 1)
