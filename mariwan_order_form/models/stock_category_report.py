@@ -14,7 +14,7 @@ class MariwanStockCategoryReport(models.Model):
     categ_id = fields.Many2one('product.category', 'Product Category', readonly=True)
     warehouse_id = fields.Many2one('stock.warehouse', 'Warehouse', readonly=True)
     vendor_id = fields.Many2one('res.partner', 'Vendor', readonly=True,
-                                help="Vendor with its own section in the Stock report (Power Stop, ABRO).")
+                                help="Vendor section in the Stock report (Power Stop, ABRO), else the main vendor of the product.")
     uom_id = fields.Many2one('uom.uom', 'Unit', readonly=True)
     on_hand_qty = fields.Float('On Hand', digits='Product Unit', readonly=True)
     delivery_reserved_qty = fields.Float('Reserved (Deliveries)', digits='Product Unit', readonly=True,
@@ -30,6 +30,10 @@ class MariwanStockCategoryReport(models.Model):
                                 help="Confirmed deliveries not yet shipped (sales orders, transfers out).")
     forecast_qty = fields.Float('Forecast', digits='Product Unit', readonly=True,
                                 help="On hand + incoming - outgoing - Order Form holds.")
+    shortage_qty = fields.Float('Shortage (To Buy)', digits='Product Unit', readonly=True,
+                                help="Demand not covered: outgoing + Order Form holds - on hand - incoming, when positive.")
+    shortage_count = fields.Integer('Products Short', readonly=True)
+    in_stock_count = fields.Integer('Products in Stock', readonly=True)
     min_qty = fields.Float('Minimum Stock', digits='Product Unit', readonly=True, aggregator=None)
     low_stock = fields.Boolean('Low Stock', readonly=True,
                                help="Total on hand of the product is below its minimum stock.")
@@ -81,7 +85,9 @@ class MariwanStockCategoryReport(models.Model):
                      GROUP BY product_id, src_wh
                 ), rows AS (
                     SELECT pp.id AS product_id, pt.categ_id, pt.uom_id, w.id AS warehouse_id,
-                           sg.partner_id AS vendor_id,
+                           COALESCE(sg.partner_id, (SELECT si.partner_id FROM product_supplierinfo si
+                                                      WHERE si.product_tmpl_id = pt.id
+                                                      ORDER BY si.sequence, si.id LIMIT 1)) AS vendor_id,
                            COALESCE(pt.mariwan_min_stock, 0) AS min_qty,
                            pt.list_price,
                            COALESCE(q.on_hand, 0) AS on_hand,
@@ -115,6 +121,9 @@ class MariwanStockCategoryReport(models.Model):
                        incoming AS incoming_qty,
                        outgoing AS outgoing_qty,
                        on_hand + incoming - outgoing - held AS forecast_qty,
+                       GREATEST(outgoing + held - on_hand - incoming, 0) AS shortage_qty,
+                       CASE WHEN outgoing + held > on_hand + incoming THEN 1 ELSE 0 END AS shortage_count,
+                       CASE WHEN on_hand > 0 THEN 1 ELSE 0 END AS in_stock_count,
                        min_qty,
                        low AS low_stock,
                        CASE WHEN low AND wh_rank = 1 THEN 1 ELSE 0 END AS low_stock_count,

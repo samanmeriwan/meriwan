@@ -42,13 +42,14 @@
        "color": "#01666B"
       },
       "keyValue": "Data!B2",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "products"
+      },
+      "baseline": "Data!C2"
      }
     },
     {
@@ -70,16 +71,16 @@
        "text": "Reserved",
        "align": "left",
        "bold": true,
-       "color": "#E8A33D"
+       "color": "#E69138"
       },
       "keyValue": "Data!B3",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "promised"
+      }
      }
     },
     {
@@ -104,13 +105,13 @@
        "color": "#6AA84F"
       },
       "keyValue": "Data!B4",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "to sell"
+      }
      }
     },
     {
@@ -132,16 +133,16 @@
        "text": "Incoming",
        "align": "left",
        "bold": true,
-       "color": "#4A86E8"
+       "color": "#3C78D8"
       },
       "keyValue": "Data!B5",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "on order"
+      }
      }
     },
     {
@@ -163,16 +164,16 @@
        "text": "Outgoing",
        "align": "left",
        "bold": true,
-       "color": "#E06666"
+       "color": "#A64D79"
       },
       "keyValue": "Data!B6",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "to deliver"
+      }
      }
     },
     {
@@ -191,19 +192,20 @@
       "chartId": "c1000000-0000-4000-8000-000000000006",
       "background": "",
       "title": {
-       "text": "Forecast",
+       "text": "To Buy",
        "align": "left",
        "bold": true,
-       "color": "#674EA7"
+       "color": "#CC0000"
       },
       "keyValue": "Data!B7",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "products"
+      },
+      "baseline": "Data!C7"
      }
     },
     {
@@ -225,16 +227,16 @@
        "text": "Low Stock",
        "align": "left",
        "bold": true,
-       "color": "#CC0000"
+       "color": "#B45F06"
       },
       "keyValue": "Data!B8",
-      "baselineMode": "text",
-      "baselineDescr": {
-       "text": ""
-      },
+      "humanize": false,
       "baselineColorUp": "#6aa84f",
       "baselineColorDown": "#E06666",
-      "humanize": false
+      "baselineMode": "text",
+      "baselineDescr": {
+       "text": "products"
+      }
      }
     },
     {
@@ -243,10 +245,10 @@
      "row": 0,
      "offset": {
       "x": 0,
-      "y": 130
+      "y": 125
      },
      "width": 1000,
-     "height": 420,
+     "height": 380,
      "tag": "carousel",
      "data": {
       "chartDefinitions": {
@@ -254,29 +256,30 @@
         "type": "bar",
         "title": {},
         "legendPosition": "top",
-        "stacked": false,
+        "stacked": true,
+        "horizontal": true,
         "aggregated": false,
-        "showValues": false,
+        "showValues": true,
         "humanize": true,
         "axesDesign": {},
         "dataSource": {
          "type": "range",
-         "labelRange": "ByCategory!A2:A16",
+         "labelRange": "CategoryChart!A2:A16",
          "dataSetsHaveTitle": true,
          "dataSets": [
           {
            "dataSetId": "0",
-           "dataRange": "ByCategory!B1:B16"
+           "dataRange": "CategoryChart!B1:B16"
           },
           {
            "dataSetId": "1",
-           "dataRange": "ByCategory!D1:D16"
+           "dataRange": "CategoryChart!C1:C16"
           }
          ]
         },
         "dataSetStyles": {
          "0": {
-          "backgroundColor": "#01666B"
+          "backgroundColor": "#E69138"
          },
          "1": {
           "backgroundColor": "#6AA84F"
@@ -285,29 +288,29 @@
        }
       },
       "title": {
-       "fontSize": 21,
+       "fontSize": 19,
        "bold": true,
        "color": "#01666B",
-       "text": "Stock by Category"
+       "text": "Stock by Vendor & Category"
       },
       "items": [
-       {
-        "type": "chart",
-        "chartId": "d1000000-0000-4000-8000-000000000001",
-        "title": "Chart"
-       },
        {
         "type": "carouselDataView",
         "title": "Table",
         "rangeData": {
-         "_sheetId": "mw_inv_categ",
+         "_sheetId": "mw_inv_vendor_categ",
          "_zone": {
           "top": 0,
           "left": 0,
-          "bottom": 60,
-          "right": 5
+          "bottom": 42,
+          "right": 6
          }
         }
+       },
+       {
+        "type": "chart",
+        "chartId": "d1000000-0000-4000-8000-000000000001",
+        "title": "Reserved vs Free"
        }
       ],
       "fieldMatching": {}
@@ -319,69 +322,30 @@
      "row": 0,
      "offset": {
       "x": 0,
-      "y": 570
+      "y": 525
      },
      "width": 1000,
-     "height": 420,
+     "height": 300,
      "tag": "carousel",
      "data": {
-      "chartDefinitions": {
-       "d1000000-0000-4000-8000-000000000002": {
-        "type": "bar",
-        "title": {},
-        "legendPosition": "top",
-        "stacked": false,
-        "aggregated": false,
-        "showValues": false,
-        "humanize": true,
-        "axesDesign": {},
-        "dataSource": {
-         "type": "range",
-         "labelRange": "ByVendor!A2:A16",
-         "dataSetsHaveTitle": true,
-         "dataSets": [
-          {
-           "dataSetId": "0",
-           "dataRange": "ByVendor!B1:B16"
-          },
-          {
-           "dataSetId": "1",
-           "dataRange": "ByVendor!D1:D16"
-          }
-         ]
-        },
-        "dataSetStyles": {
-         "0": {
-          "backgroundColor": "#01666B"
-         },
-         "1": {
-          "backgroundColor": "#6AA84F"
-         }
-        }
-       }
-      },
+      "chartDefinitions": {},
       "title": {
-       "fontSize": 21,
+       "fontSize": 19,
        "bold": true,
        "color": "#01666B",
-       "text": "Stock by Vendor"
+       "text": "Needs Attention: Shortages"
       },
       "items": [
-       {
-        "type": "chart",
-        "chartId": "d1000000-0000-4000-8000-000000000002",
-        "title": "Chart"
-       },
        {
         "type": "carouselDataView",
         "title": "Table",
         "rangeData": {
-         "_sheetId": "mw_inv_vendor",
+         "_sheetId": "mw_inv_short",
          "_zone": {
           "top": 0,
           "left": 0,
-          "bottom": 20,
-          "right": 5
+          "bottom": 31,
+          "right": 4
          }
         }
        }
@@ -395,7 +359,7 @@
      "row": 0,
      "offset": {
       "x": 0,
-      "y": 1010
+      "y": 845
      },
      "width": 1000,
      "height": 420,
@@ -403,21 +367,21 @@
      "data": {
       "chartDefinitions": {},
       "title": {
-       "fontSize": 21,
+       "fontSize": 19,
        "bold": true,
        "color": "#01666B",
-       "text": "Stock by Warehouse"
+       "text": "Products with Stock or Movement"
       },
       "items": [
        {
         "type": "carouselDataView",
         "title": "Table",
         "rangeData": {
-         "_sheetId": "mw_inv_wh",
+         "_sheetId": "mw_inv_products",
          "_zone": {
           "top": 0,
           "left": 0,
-          "bottom": 20,
+          "bottom": 51,
           "right": 5
          }
         }
@@ -432,29 +396,29 @@
      "row": 0,
      "offset": {
       "x": 0,
-      "y": 1450
+      "y": 1285
      },
-     "width": 1000,
-     "height": 420,
+     "width": 600,
+     "height": 260,
      "tag": "carousel",
      "data": {
       "chartDefinitions": {},
       "title": {
-       "fontSize": 21,
+       "fontSize": 19,
        "bold": true,
        "color": "#01666B",
-       "text": "Top 50 Products (On Hand)"
+       "text": "Stock by Warehouse"
       },
       "items": [
        {
         "type": "carouselDataView",
         "title": "Table",
         "rangeData": {
-         "_sheetId": "mw_inv_product",
+         "_sheetId": "mw_inv_wh",
          "_zone": {
           "top": 0,
           "left": 0,
-          "bottom": 50,
+          "bottom": 12,
           "right": 5
          }
         }
@@ -468,19 +432,19 @@
      "col": 0,
      "row": 0,
      "offset": {
-      "x": 0,
-      "y": 1890
+      "x": 610,
+      "y": 1285
      },
-     "width": 1000,
-     "height": 420,
+     "width": 390,
+     "height": 260,
      "tag": "carousel",
      "data": {
       "chartDefinitions": {},
       "title": {
-       "fontSize": 21,
+       "fontSize": 19,
        "bold": true,
        "color": "#01666B",
-       "text": "Low Stock Products"
+       "text": "Low Stock"
       },
       "items": [
        {
@@ -491,8 +455,8 @@
          "_zone": {
           "top": 0,
           "left": 0,
-          "bottom": 50,
-          "right": 4
+          "bottom": 31,
+          "right": 3
          }
         }
        }
@@ -525,26 +489,32 @@
    "cells": {
     "A1": "KPI",
     "B1": "Value",
+    "C1": "Products",
     "A2": "On Hand",
     "B2": "=PIVOT.VALUE(1,\"on_hand_qty:sum\")",
+    "C2": "=PIVOT.VALUE(1,\"in_stock_count:sum\")",
     "A3": "Reserved",
     "B3": "=PIVOT.VALUE(1,\"reserved_qty:sum\")",
+    "C3": "",
     "A4": "Free to Use",
     "B4": "=PIVOT.VALUE(1,\"free_qty:sum\")",
+    "C4": "",
     "A5": "Incoming",
     "B5": "=PIVOT.VALUE(1,\"incoming_qty:sum\")",
+    "C5": "",
     "A6": "Outgoing",
     "B6": "=PIVOT.VALUE(1,\"outgoing_qty:sum\")",
-    "A7": "Forecast",
-    "B7": "=PIVOT.VALUE(1,\"forecast_qty:sum\")",
+    "C6": "",
+    "A7": "To Buy",
+    "B7": "=PIVOT.VALUE(1,\"shortage_qty:sum\")",
+    "C7": "=PIVOT.VALUE(1,\"shortage_count:sum\")",
     "A8": "Low Stock",
-    "B8": "=PIVOT.VALUE(1,\"low_stock_count:sum\")"
+    "B8": "=PIVOT.VALUE(1,\"low_stock_count:sum\")",
+    "C8": ""
    },
-   "styles": {
-    "A1:B1": 2
-   },
+   "styles": {},
    "formats": {
-    "B2:B8": 1
+    "B2:C8": 1
    },
    "borders": {},
    "conditionalFormats": [],
@@ -560,23 +530,23 @@
    "comments": {}
   },
   {
-   "id": "mw_inv_categ",
-   "name": "ByCategory",
+   "id": "mw_inv_vendor_categ",
+   "name": "VendorCategory",
    "colNumber": 12,
    "rowNumber": 120,
    "rows": {},
    "cols": {
     "0": {
-     "size": 320
+     "size": 330
     }
    },
    "merges": [],
    "cells": {
-    "A1": "=PIVOT(2,60,false,false)"
+    "A1": "=PIVOT(2,40,true,false)"
    },
    "styles": {},
    "formats": {
-    "B2:F61": 1
+    "B2:G42": 1
    },
    "borders": {},
    "conditionalFormats": [],
@@ -608,23 +578,119 @@
    "comments": {}
   },
   {
-   "id": "mw_inv_vendor",
-   "name": "ByVendor",
+   "id": "mw_inv_categ_chart",
+   "name": "CategoryChart",
    "colNumber": 12,
    "rowNumber": 120,
    "rows": {},
    "cols": {
     "0": {
-     "size": 320
+     "size": 330
     }
    },
    "merges": [],
    "cells": {
-    "A1": "=PIVOT(3,20,false,false)"
+    "A1": "=PIVOT(3,15,false,false)"
    },
    "styles": {},
    "formats": {
-    "B2:F21": 1
+    "B2:C17": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_short",
+   "name": "Shortages",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 330
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(4,30,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:E32": 1
+   },
+   "borders": {},
+   "conditionalFormats": [],
+   "dataValidationRules": [],
+   "figures": [],
+   "tables": [
+    {
+     "range": "A1",
+     "type": "dynamic",
+     "config": {
+      "hasFilters": false,
+      "totalRow": false,
+      "firstColumn": true,
+      "lastColumn": false,
+      "numberOfHeaders": 1,
+      "bandedRows": true,
+      "bandedColumns": false,
+      "automaticAutofill": true,
+      "styleId": "TableStyleMedium2"
+     }
+    }
+   ],
+   "areGridLinesVisible": true,
+   "isVisible": true,
+   "headerGroups": {
+    "ROW": [],
+    "COL": []
+   },
+   "comments": {}
+  },
+  {
+   "id": "mw_inv_products",
+   "name": "Products",
+   "colNumber": 12,
+   "rowNumber": 120,
+   "rows": {},
+   "cols": {
+    "0": {
+     "size": 330
+    }
+   },
+   "merges": [],
+   "cells": {
+    "A1": "=PIVOT(5,50,false,false)"
+   },
+   "styles": {},
+   "formats": {
+    "B2:F52": 1
    },
    "borders": {},
    "conditionalFormats": [],
@@ -657,70 +723,22 @@
   },
   {
    "id": "mw_inv_wh",
-   "name": "ByWarehouse",
+   "name": "Warehouses",
    "colNumber": 12,
    "rowNumber": 120,
    "rows": {},
    "cols": {
     "0": {
-     "size": 320
+     "size": 330
     }
    },
    "merges": [],
    "cells": {
-    "A1": "=PIVOT(4,20,false,false)"
+    "A1": "=PIVOT(6,10,true,false)"
    },
    "styles": {},
    "formats": {
-    "B2:F21": 1
-   },
-   "borders": {},
-   "conditionalFormats": [],
-   "dataValidationRules": [],
-   "figures": [],
-   "tables": [
-    {
-     "range": "A1",
-     "type": "dynamic",
-     "config": {
-      "hasFilters": false,
-      "totalRow": false,
-      "firstColumn": true,
-      "lastColumn": false,
-      "numberOfHeaders": 1,
-      "bandedRows": true,
-      "bandedColumns": false,
-      "automaticAutofill": true,
-      "styleId": "TableStyleMedium2"
-     }
-    }
-   ],
-   "areGridLinesVisible": true,
-   "isVisible": true,
-   "headerGroups": {
-    "ROW": [],
-    "COL": []
-   },
-   "comments": {}
-  },
-  {
-   "id": "mw_inv_product",
-   "name": "TopProducts",
-   "colNumber": 12,
-   "rowNumber": 120,
-   "rows": {},
-   "cols": {
-    "0": {
-     "size": 320
-    }
-   },
-   "merges": [],
-   "cells": {
-    "A1": "=PIVOT(5,50,false,false)"
-   },
-   "styles": {},
-   "formats": {
-    "B2:F51": 1
+    "B2:F12": 1
    },
    "borders": {},
    "conditionalFormats": [],
@@ -759,16 +777,16 @@
    "rows": {},
    "cols": {
     "0": {
-     "size": 320
+     "size": 330
     }
    },
    "merges": [],
    "cells": {
-    "A1": "=PIVOT(6,50,false,false)"
+    "A1": "=PIVOT(7,30,false,false)"
    },
    "styles": {},
    "formats": {
-    "B2:F51": 1
+    "B2:D32": 1
    },
    "borders": {},
    "conditionalFormats": [],
@@ -803,10 +821,6 @@
  "styles": {
   "1": {
    "bold": true
-  },
-  "2": {
-   "bold": true,
-   "textColor": "#434343"
   }
  },
  "formats": {
@@ -860,20 +874,30 @@
      "aggregator": "sum"
     },
     {
-     "id": "forecast_qty:sum",
-     "fieldName": "forecast_qty",
+     "id": "shortage_qty:sum",
+     "fieldName": "shortage_qty",
      "aggregator": "sum"
     },
     {
      "id": "low_stock_count:sum",
      "fieldName": "low_stock_count",
      "aggregator": "sum"
+    },
+    {
+     "id": "in_stock_count:sum",
+     "fieldName": "in_stock_count",
+     "aggregator": "sum"
+    },
+    {
+     "id": "shortage_count:sum",
+     "fieldName": "shortage_count",
+     "aggregator": "sum"
     }
    ],
    "model": "mariwan.stock.category.report",
    "columns": [],
    "rows": [],
-   "name": "Stock Totals",
+   "name": "Totals",
    "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
    "formulaId": "1",
    "fieldMatching": {
@@ -897,7 +921,31 @@
   },
   "a1000000-0000-4000-8000-000000000002": {
    "type": "ODOO",
-   "domain": [],
+   "domain": [
+    "|",
+    "|",
+    "|",
+    [
+     "on_hand_qty",
+     ">",
+     0
+    ],
+    [
+     "incoming_qty",
+     ">",
+     0
+    ],
+    [
+     "outgoing_qty",
+     ">",
+     0
+    ],
+    [
+     "hold_qty",
+     ">",
+     0
+    ]
+   ],
    "context": {},
    "sortedColumn": {
     "measure": "on_hand_qty:sum",
@@ -929,16 +977,24 @@
      "id": "outgoing_qty:sum",
      "fieldName": "outgoing_qty",
      "aggregator": "sum"
+    },
+    {
+     "id": "shortage_qty:sum",
+     "fieldName": "shortage_qty",
+     "aggregator": "sum"
     }
    ],
    "model": "mariwan.stock.category.report",
    "columns": [],
    "rows": [
     {
+     "fieldName": "vendor_id"
+    },
+    {
      "fieldName": "categ_id"
     }
    ],
-   "name": "Stock by Category",
+   "name": "Stock by Vendor and Category",
    "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
    "formulaId": "2",
    "fieldMatching": {
@@ -962,7 +1018,153 @@
   },
   "a1000000-0000-4000-8000-000000000003": {
    "type": "ODOO",
-   "domain": [],
+   "domain": [
+    [
+     "on_hand_qty",
+     ">",
+     0
+    ]
+   ],
+   "context": {},
+   "sortedColumn": {
+    "measure": "on_hand_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "reserved_qty:sum",
+     "fieldName": "reserved_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "free_qty:sum",
+     "fieldName": "free_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "categ_id"
+    }
+   ],
+   "name": "Category chart",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "3",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000004": {
+   "type": "ODOO",
+   "domain": [
+    [
+     "shortage_qty",
+     ">",
+     0
+    ]
+   ],
+   "context": {},
+   "sortedColumn": {
+    "measure": "shortage_qty:sum",
+    "order": "desc",
+    "domain": []
+   },
+   "measures": [
+    {
+     "id": "on_hand_qty:sum",
+     "fieldName": "on_hand_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "incoming_qty:sum",
+     "fieldName": "incoming_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "outgoing_qty:sum",
+     "fieldName": "outgoing_qty",
+     "aggregator": "sum"
+    },
+    {
+     "id": "shortage_qty:sum",
+     "fieldName": "shortage_qty",
+     "aggregator": "sum"
+    }
+   ],
+   "model": "mariwan.stock.category.report",
+   "columns": [],
+   "rows": [
+    {
+     "fieldName": "product_id"
+    }
+   ],
+   "name": "Shortages",
+   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
+   "formulaId": "4",
+   "fieldMatching": {
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
+     "chain": "product_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
+     "chain": "categ_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
+     "chain": "vendor_id",
+     "type": "many2one"
+    },
+    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
+     "chain": "warehouse_id",
+     "type": "many2one"
+    }
+   }
+  },
+  "a1000000-0000-4000-8000-000000000005": {
+   "type": "ODOO",
+   "domain": [
+    "|",
+    "|",
+    "|",
+    [
+     "on_hand_qty",
+     ">",
+     0
+    ],
+    [
+     "incoming_qty",
+     ">",
+     0
+    ],
+    [
+     "outgoing_qty",
+     ">",
+     0
+    ],
+    [
+     "hold_qty",
+     ">",
+     0
+    ]
+   ],
    "context": {},
    "sortedColumn": {
     "measure": "on_hand_qty:sum",
@@ -1000,12 +1202,12 @@
    "columns": [],
    "rows": [
     {
-     "fieldName": "vendor_id"
+     "fieldName": "product_id"
     }
    ],
-   "name": "Stock by Vendor",
+   "name": "Products",
    "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
-   "formulaId": "3",
+   "formulaId": "5",
    "fieldMatching": {
     "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
      "chain": "product_id",
@@ -1025,7 +1227,7 @@
     }
    }
   },
-  "a1000000-0000-4000-8000-000000000004": {
+  "a1000000-0000-4000-8000-000000000006": {
    "type": "ODOO",
    "domain": [],
    "context": {},
@@ -1070,7 +1272,7 @@
    ],
    "name": "Stock by Warehouse",
    "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
-   "formulaId": "4",
+   "formulaId": "6",
    "fieldMatching": {
     "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
      "chain": "product_id",
@@ -1090,72 +1292,7 @@
     }
    }
   },
-  "a1000000-0000-4000-8000-000000000005": {
-   "type": "ODOO",
-   "domain": [],
-   "context": {},
-   "sortedColumn": {
-    "measure": "on_hand_qty:sum",
-    "order": "desc",
-    "domain": []
-   },
-   "measures": [
-    {
-     "id": "on_hand_qty:sum",
-     "fieldName": "on_hand_qty",
-     "aggregator": "sum"
-    },
-    {
-     "id": "reserved_qty:sum",
-     "fieldName": "reserved_qty",
-     "aggregator": "sum"
-    },
-    {
-     "id": "free_qty:sum",
-     "fieldName": "free_qty",
-     "aggregator": "sum"
-    },
-    {
-     "id": "incoming_qty:sum",
-     "fieldName": "incoming_qty",
-     "aggregator": "sum"
-    },
-    {
-     "id": "outgoing_qty:sum",
-     "fieldName": "outgoing_qty",
-     "aggregator": "sum"
-    }
-   ],
-   "model": "mariwan.stock.category.report",
-   "columns": [],
-   "rows": [
-    {
-     "fieldName": "product_id"
-    }
-   ],
-   "name": "Top Products",
-   "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
-   "formulaId": "5",
-   "fieldMatching": {
-    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
-     "chain": "product_id",
-     "type": "many2one"
-    },
-    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000002": {
-     "chain": "categ_id",
-     "type": "many2one"
-    },
-    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003": {
-     "chain": "vendor_id",
-     "type": "many2one"
-    },
-    "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000004": {
-     "chain": "warehouse_id",
-     "type": "many2one"
-    }
-   }
-  },
-  "a1000000-0000-4000-8000-000000000006": {
+  "a1000000-0000-4000-8000-000000000007": {
    "type": "ODOO",
    "domain": [
     [
@@ -1185,11 +1322,6 @@
      "id": "incoming_qty:sum",
      "fieldName": "incoming_qty",
      "aggregator": "sum"
-    },
-    {
-     "id": "outgoing_qty:sum",
-     "fieldName": "outgoing_qty",
-     "aggregator": "sum"
     }
    ],
    "model": "mariwan.stock.category.report",
@@ -1199,9 +1331,9 @@
      "fieldName": "product_id"
     }
    ],
-   "name": "Low Stock Products",
+   "name": "Low Stock",
    "actionXmlId": "mariwan_order_form.action_mariwan_stock_category_report",
-   "formulaId": "6",
+   "formulaId": "7",
    "fieldMatching": {
     "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001": {
      "chain": "product_id",
@@ -1222,15 +1354,15 @@
    }
   }
  },
- "pivotNextId": 7,
+ "pivotNextId": 8,
  "customTableStyles": {},
  "namedRanges": [],
  "globalFilters": [
   {
-   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001",
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003",
    "type": "relation",
-   "label": "Product",
-   "modelName": "product.product",
+   "label": "Vendor",
+   "modelName": "res.partner",
    "defaultValueDisplayNames": [],
    "includeChildren": false
   },
@@ -1243,10 +1375,10 @@
    "includeChildren": true
   },
   {
-   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000003",
+   "id": "b6f1a6a0-1c1e-4a6e-9a01-6d1f0a000001",
    "type": "relation",
-   "label": "Vendor",
-   "modelName": "res.partner",
+   "label": "Product",
+   "modelName": "product.product",
    "defaultValueDisplayNames": [],
    "includeChildren": false
   },

@@ -18,6 +18,7 @@
                 <field name="incoming_qty" sum="Total"/>
                 <field name="outgoing_qty" sum="Total"/>
                 <field name="forecast_qty" sum="Total" optional="show"/>
+                <field name="shortage_qty" sum="Total" optional="show"/>
                 <field name="min_qty" optional="hide"/>
                 <field name="low_stock" optional="hide"/>
                 <field name="sale_price" optional="hide"/>
@@ -59,6 +60,7 @@
                 <filter name="incoming" string="Incoming" domain="[('incoming_qty', '>', 0)]"/>
                 <filter name="outgoing" string="Outgoing" domain="[('outgoing_qty', '>', 0)]"/>
                 <filter name="low_stock" string="Low Stock" domain="[('low_stock', '=', True)]"/>
+                <filter name="shortage" string="Shortage" domain="[('shortage_qty', '>', 0)]"/>
                 <group>
                     <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
                     <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
