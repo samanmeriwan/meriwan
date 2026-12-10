@@ -6,6 +6,17 @@
         <field name="model">product.product</field>
         <field name="inherit_id" ref="stock.product_search_form_view_stock_report"/>
         <field name="arch" type="xml">
+            <!-- Client request: click "On Hand" (or Free to Use / Incoming / Outgoing) to see only products with that stock -->
+            <filter name="real_stock_available" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </filter>
+            <filter name="real_stock_negative" position="before">
+                <filter name="mariwan_on_hand" string="On Hand" domain="[('qty_available', '&gt;', 0)]"/>
+                <filter name="mariwan_free" string="Free to Use" domain="[('free_qty', '&gt;', 0)]"/>
+                <filter name="mariwan_incoming" string="Incoming" domain="[('incoming_qty', '&gt;', 0)]"/>
+                <filter name="mariwan_outgoing" string="Outgoing" domain="[('outgoing_qty', '&gt;', 0)]"/>
+                <separator/>
+            </filter>
             <filter name="real_stock_negative" position="after">
                 <filter name="mariwan_below_min" string="Below Minimum Stock" domain="[('mariwan_below_min', '=', True)]"/>
             </filter>

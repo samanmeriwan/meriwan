@@ -7,7 +7,7 @@
                     <a href="#" class="fw-bold fs-4" t-on-click.prevent="() => this.mariwanOpenStock()">Stock</a>
                     <div class="row mt-3">
                         <div class="col-6">
-                            <button class="btn btn-primary" t-on-click="() => this.mariwanOpenStock()">
+                            <button class="btn btn-primary" t-on-click="() => this.mariwanOpenStock('mariwan_on_hand')">
                                 <t t-esc="this.mariwanStock.inStock"/> In Stock
                             </button>
                         </div>
@@ -21,6 +21,22 @@
                                     </div>
                                 </a>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </xpath>
+        <!-- Replenishment card after the operation cards (same menu as Operations > Replenishment) -->
+        <xpath expr="//button[hasclass('o-kanban-button-new')]" position="before">
+            <article t-if="!this.props.list.isGrouped and this.mariwanStock.canReplenish" class="o_card_record d-flex o_kanban_record flex-grow-1 flex-md-shrink-1 flex-shrink-0 o_mariwan_replenish_card">
+                <div class="px-2">
+                    <a href="#" class="fw-bold fs-4" t-on-click.prevent="() => this.mariwanOpenReplenishment()">Replenishment</a>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <button class="btn btn-primary" t-on-click="() => this.mariwanOpenReplenishment()">
+                                <t t-if="this.mariwanStock.belowMin"><t t-esc="this.mariwanStock.belowMin"/> To Reorder</t>
+                                <t t-else="">Open</t>
+                            </button>
                         </div>
                     </div>
                 </div>
