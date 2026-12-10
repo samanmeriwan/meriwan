@@ -221,6 +221,24 @@ class TestMariwanOrderForm(TransactionCase):
         if dashboard:
             self.assertTrue(dashboard.spreadsheet_data)
 
+    def test_vendor_bill_vat_added_to_cost(self):
+        """Not VAT registered: vendor VAT 5% shows on the bill and goes to the expense account."""
+        tax = self.env.ref('mariwan_config.tax_vendor_vat_5')
+        self.assertEqual((tax.type_tax_use, tax.amount), ('purchase', 5.0))
+        self.assertNotIn(tax, self.company.account_purchase_tax_id)
+        expense = self.env['account.account'].search([('account_type', '=', 'expense')], limit=1)
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({
+                'name': 'Health insurance', 'quantity': 1, 'price_unit': 10000,
+                'account_id': expense.id, 'tax_ids': [Command.set(tax.ids)]})],
+        })
+        bill.action_post()
+        self.assertEqual((bill.amount_untaxed, bill.amount_tax, bill.amount_total), (10000, 500, 10500))
+        debit = bill.line_ids.filtered(lambda l: l.debit)
+        self.assertEqual(debit.account_id, expense)
+        self.assertEqual(sum(debit.mapped('debit')), 10500)
+
     def test_reservation_requires_date(self):
         form = self._form(self.cash_customer, 1)
         form.write({'delivery_date': False})
@@ -252,7 +270,8 @@ class TestMariwanOrderForm(TransactionCase):
         self.assertEqual(order.order_line.price_unit, 230.0)
         self.assertFalse(order.order_line.tax_ids)
         self.assertEqual(order.amount_total, order.amount_untaxed)
-        self.assertFalse(self.env['account.tax'].search([]))
+        self.assertFalse(self.env['account.tax'].search([('type_tax_use', '=', 'sale')]))
+        self.assertEqual(self.env['account.tax'].search([]), self.env.ref('mariwan_config.tax_vendor_vat_5'))
 
     def test_price_override(self):
         line = self._form(self.cash_customer, 1).line_ids

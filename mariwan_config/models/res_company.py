@@ -129,6 +129,34 @@ class ResCompany(models.Model):
         company._mariwan_setup_cogs_account()
         company._mariwan_setup_landed_cost_types()
         company._mariwan_setup_pricelists()
+        company._mariwan_setup_vendor_vat()
+        return True
+
+    def _mariwan_setup_vendor_vat(self):
+        """Meriwan is not VAT registered (D3), but vendors may charge 5% UAE VAT on their bills.
+        One purchase tax shows that VAT on the bill; with no tax account, Odoo posts the VAT
+        amount to the bill line's own expense / stock account, so it is part of the cost
+        (not recoverable). Never set as a default tax. Runs on install and upgrade."""
+        company = self.env.ref('base.main_company').with_company(self.env.ref('base.main_company'))
+        if not company.chart_template or company._mariwan_ref('tax_vendor_vat_5'):
+            return True
+        group = company._mariwan_ref('tax_group_vendor_vat') or self.env['account.tax.group'].create({
+            'name': 'VAT 5% (not recoverable)', 'company_id': company.id,
+            'country_id': company.account_fiscal_country_id.id,
+        })
+        company._mariwan_bind_xmlid('tax_group_vendor_vat', group)
+        tax = self.env['account.tax'].create({
+            'name': 'VAT 5% (not recoverable)',
+            'invoice_label': 'VAT 5%',
+            'description': 'Vendor VAT 5% added to the cost: Meriwan is not VAT registered.',
+            'type_tax_use': 'purchase',
+            'amount_type': 'percent',
+            'amount': 5.0,
+            'company_id': company.id,
+            'country_id': company.account_fiscal_country_id.id,
+            'tax_group_id': group.id,
+        })
+        company._mariwan_bind_xmlid('tax_vendor_vat_5', tax)
         return True
 
     def _mariwan_setup_pricelists(self):

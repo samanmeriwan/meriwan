@@ -7,4 +7,6 @@
     <function model="res.company" name="_mariwan_setup_cogs_account" eval="[[]]"/>
     <!-- Tasks 2.6 / 2.9: payments post to the outstanding accounts and reconcile with the invoice -->
     <function model="res.company" name="_mariwan_setup_payment_accounts" eval="[[]]"/>
+    <!-- D3: not VAT registered; vendor VAT 5% is added to the cost (no VAT receivable) -->
+    <function model="res.company" name="_mariwan_setup_vendor_vat" eval="[[]]"/>
 </odoo>
