@@ -137,6 +137,64 @@ class SaleOrder(models.Model):
         vals['mariwan_order_form_id'] = self.mariwan_order_form_id.id
         return vals
 
+    # ------------------------------------------------------------------
+    # Client request: invoicing takes the goods out of stock. The invoiced quantity is
+    # delivered from the open delivery order (validated with a backorder for the rest).
+    # Cash customers keep rule R5: their delivery is validated once the payment is in.
+    # ------------------------------------------------------------------
+    def _mariwan_deliver_invoiced(self, report_short=True):
+        for order in self.sudo():
+            if not order.company_id.mariwan_deliver_on_invoice or order.state != 'sale' \
+                    or not order.mariwan_delivery_released:
+                continue
+            todo = {}
+            for line in order.order_line.filtered(lambda l: l.product_id.is_storable):
+                qty = line.product_uom_id._compute_quantity(line.qty_invoiced - line.qty_delivered,
+                                                            line.product_id.uom_id)
+                if line.product_id.uom_id.compare(qty, 0) > 0:
+                    todo[line] = qty
+            if not todo:
+                continue
+            pickings = order.picking_ids.filtered(
+                lambda p: p.picking_type_code == 'outgoing' and p.state not in ('draft', 'done', 'cancel')
+                and p.location_id.usage == 'internal')
+            if not pickings:
+                continue
+            pickings.move_ids.filtered(
+                lambda m: m.state in ('confirmed', 'partially_available', 'waiting'))._action_assign()
+            plan = {}
+            for move in pickings.move_ids.filtered(lambda m: m.state not in ('done', 'cancel') and m.sale_line_id in todo):
+                uom = move.product_id.uom_id
+                qty = min(todo[move.sale_line_id], move.quantity_product_uom)
+                if uom.compare(qty, 0) > 0:
+                    plan[move] = qty
+                    todo[move.sale_line_id] -= qty
+            to_validate = self.env['stock.move'].concat(*plan).picking_id
+            for move in to_validate.move_ids.filtered(lambda m: m.state not in ('done', 'cancel')):
+                if move in plan:
+                    move.quantity = move.product_id.uom_id._compute_quantity(plan[move], move.uom_id)
+                    move.picked = True
+                else:
+                    move.picked = False  # not invoiced yet: stays on the backorder
+            short = [(line, qty) for line, qty in todo.items() if line.product_id.uom_id.compare(qty, 0) > 0]
+            for picking in to_validate:
+                try:
+                    with self.env.cr.savepoint():
+                        res = picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
+                        if isinstance(res, dict):
+                            raise UserError(self.env._("an extra step is needed (%s)", res.get('name') or ''))
+                    order.message_post(body=self.env._(
+                        "Invoiced quantities delivered from stock: %s.", picking._get_html_link()))
+                except UserError as error:
+                    order.message_post(body=self.env._(
+                        "Could not deliver %(picking)s automatically after invoicing: %(error)s. "
+                        "Validate it from the delivery order.", picking=picking._get_html_link(), error=error))
+            if short and report_short:
+                order.message_post(body=self.env._(
+                    "Invoiced but not in stock, still to deliver: %s.",
+                    ', '.join(f"{line.product_id.display_name} ({line.product_id.uom_id.round(qty):g})"
+                              for line, qty in short)))
+
 
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'

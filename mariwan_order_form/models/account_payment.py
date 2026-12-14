@@ -71,11 +71,24 @@ class AccountPaymentRegister(models.TransientModel):
     def _create_payments(self):
         payments = super()._create_payments()
         payments._mariwan_log_on_invoices('registered', self.line_ids.move_id)
+        # Payments without journal entry are not reconciled: release the cash sale delivery here too.
+        orders = self.line_ids.move_id._mariwan_invoice_orders().filtered(lambda o: o.mariwan_payment_type == 'cash')
+        orders.invalidate_recordset(['mariwan_amount_paid', 'mariwan_delivery_released'])
+        orders._mariwan_deliver_invoiced(report_short=False)
         return payments
 
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
+
+    def _post(self, soft=True):
+        posted = super()._post(soft=soft)
+        posted._mariwan_invoice_orders()._mariwan_deliver_invoiced()
+        return posted
+
+    def _mariwan_invoice_orders(self):
+        return self.sudo().filtered(lambda m: m.move_type == 'out_invoice' and m.state == 'posted') \
+            .invoice_line_ids.sale_line_ids.order_id
 
     def js_assign_outstanding_line(self, line_id):
         # "Add" on the outstanding credits of an invoice: a payment made before / outside the invoice.

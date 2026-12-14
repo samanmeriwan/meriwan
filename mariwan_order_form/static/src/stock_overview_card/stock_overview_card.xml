@@ -12,6 +12,15 @@
                             </button>
                         </div>
                         <div class="col-6 stock-overview-links">
+                            <div t-if="this.mariwanStock.outOfStock" class="row">
+                                <a href="#" class="col-8 offset-4 pe-0 text-truncate text-danger"
+                                   t-on-click.prevent="() => this.mariwanOpenStock('mariwan_out_of_stock')">
+                                    <div class="row">
+                                        <span class="col-6">Out of Stock</span>
+                                        <span class="col-2 text-end" t-esc="this.mariwanStock.outOfStock"/>
+                                    </div>
+                                </a>
+                            </div>
                             <div t-if="this.mariwanStock.belowMin" class="row">
                                 <a href="#" class="col-8 offset-4 pe-0 text-truncate"
                                    t-on-click.prevent="() => this.mariwanOpenStock('mariwan_below_min')">

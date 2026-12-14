@@ -13,17 +13,18 @@ patch(StockKanbanRenderer.prototype, {
         super.setup(...arguments);
         this.mariwanAction = useService("action");
         this.mariwanOrm = useService("orm");
-        this.mariwanStock = proxy({ inStock: 0, belowMin: 0, canReplenish: false });
+        this.mariwanStock = proxy({ inStock: 0, belowMin: 0, outOfStock: 0, canReplenish: false });
         onWillStart(() => this.mariwanLoadStock());
     },
     async mariwanLoadStock() {
         const base = [["is_storable", "=", true]];
-        const [inStock, belowMin, canReplenish] = await Promise.all([
+        const [inStock, belowMin, outOfStock, canReplenish] = await Promise.all([
             this.mariwanOrm.searchCount("product.product", [...base, ["qty_available", ">", 0]]),
             this.mariwanOrm.searchCount("product.product", [...base, ["mariwan_below_min", "in", [true]]]),
+            this.mariwanOrm.searchCount("product.product", [...base, ["mariwan_out_of_stock", "in", [true]]]),
             user.hasGroup("stock.group_stock_manager"),
         ]);
-        Object.assign(this.mariwanStock, { inStock, belowMin, canReplenish });
+        Object.assign(this.mariwanStock, { inStock, belowMin, outOfStock, canReplenish });
     },
     mariwanOpenStock(filter) {
         return this.mariwanAction.doAction("stock.action_product_stock_view", {

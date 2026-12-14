@@ -38,6 +38,13 @@ class StockMove(models.Model):
         return super()._update_reserved_quantity_vals(need, location_id, lot_id=lot_id, package_id=package_id,
                                                       owner_id=owner_id, strict=strict)
 
+    def _action_done(self, cancel_backorder=False):
+        moves = super()._action_done(cancel_backorder=cancel_backorder)
+        products = moves.filtered(lambda m: m.state == 'done' and m.product_id.is_storable).product_id
+        if products:
+            products.product_tmpl_id._mariwan_check_out_of_stock()
+        return moves
+
 
 class StockPicking(models.Model):
     _inherit = 'stock.picking'

@@ -4,6 +4,16 @@ from odoo import models
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
+    def reconcile(self):
+        # A payment matched to a cash sale invoice can release its delivery (rule R5):
+        # the invoiced quantities are then delivered (see sale.order._mariwan_deliver_invoiced).
+        res = super().reconcile()
+        orders = self.move_id._mariwan_invoice_orders().filtered(lambda o: o.mariwan_payment_type == 'cash')
+        if orders:
+            orders.invalidate_recordset(['mariwan_amount_paid', 'mariwan_delivery_released'])
+            orders._mariwan_deliver_invoiced(report_short=False)
+        return res
+
     def _get_cogs_value(self):
         """Credit note posted after everything was returned: the delivery and return moves net to zero, so the
         standard price is 0 and the cost of the invoice would never be reversed. Use the cost booked on the invoice."""

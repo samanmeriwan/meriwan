@@ -21,6 +21,9 @@ class ProductTemplate(models.Model):
         help="Alert / dashboard only - never creates a purchase order.")
     mariwan_below_min = fields.Boolean('Below Minimum Stock', compute='_compute_mariwan_below_min',
                                        search='_search_mariwan_below_min')
+    mariwan_out_of_stock = fields.Boolean('Out of Stock', compute='_compute_mariwan_out_of_stock',
+                                          search='_search_mariwan_out_of_stock',
+                                          help="Had stock before and has none left now.")
     # Task 9.1: the client's per-item market prices, kept in the UAE / GCC Market price lists
     # (the price the Order Form and quotation use), shown and edited on the product.
     mariwan_uae_price = fields.Float(
@@ -76,6 +79,46 @@ class ProductTemplate(models.Model):
         return [('id', 'in' if True in value else 'not in', products.ids)]
 
 
+    # ------------------------------------------------------------------
+    # Client request: a part number that runs out (stock 0 after a movement) is highlighted
+    # and the Inventory managers get a To-Do; it is closed when the part is back in stock.
+    # Parts that never had stock are not "out of stock" (1000+ catalogue items).
+    # ------------------------------------------------------------------
+    def _compute_mariwan_out_of_stock(self):
+        groups = self.env['stock.move']._read_group(
+            [('product_id.product_tmpl_id', 'in', self.ids), ('state', '=', 'done')],
+            ['product_id']) if self.ids else []
+        moved = {variant.product_tmpl_id for (variant,) in groups}
+        for product in self:
+            product.mariwan_out_of_stock = product.is_storable and product in moved \
+                and product.uom_id.compare(product.qty_available, 0) <= 0
+
+    def _search_mariwan_out_of_stock(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        domain = [('is_storable', '=', True), ('qty_available', '<=', 0),
+                  ('product_variant_ids.stock_move_ids.state', '=', 'done')]
+        ids = self.with_context(active_test=False)._search(domain)
+        return [('id', 'in' if True in value else 'not in', ids)]
+
+    def _mariwan_check_out_of_stock(self):
+        summary = self.env._("Out of stock")
+        managers = self.env.ref('stock.group_stock_manager').sudo().all_user_ids.filtered(
+            lambda u: not u.share and u.active and u.id != self.env.ref('base.user_root').id)
+        for product in self.sudo():
+            users = managers.filtered(lambda u: not product.company_id or product.company_id in u.company_ids)
+            open_alerts = product.activity_ids.filtered(lambda a: a.summary == summary)
+            if product.uom_id.compare(product.qty_available, 0) <= 0:
+                for user in users - open_alerts.user_id:
+                    product.activity_schedule(
+                        'mail.mail_activity_data_todo', summary=summary, user_id=user.id,
+                        note=self.env._("%s has no stock left. Reorder or update the customers waiting for it.",
+                                        product.display_name))
+            elif open_alerts:
+                open_alerts.action_feedback(feedback=self.env._(
+                    "Back in stock: %s", product.uom_id.round(product.qty_available)))
+
+
 class ProductCategory(models.Model):
     _inherit = 'product.category'
 
@@ -112,6 +155,10 @@ class ResCompany(models.Model):
         ('full', 'Full payment'), ('advance', 'Advance received'),
     ], 'Cash Sale Delivery Release', default='full', required=True)
     mariwan_cash_advance_percent = fields.Float('Required Advance %', default=50.0)
+    mariwan_deliver_on_invoice = fields.Boolean(
+        'Deliver Stock on Invoice', default=True,
+        help="Posting a customer invoice validates its delivery order for the invoiced quantities "
+             "(cash sales: once the payment releases the delivery).")
 
 
 class ResConfigSettings(models.TransientModel):
@@ -121,3 +168,4 @@ class ResConfigSettings(models.TransientModel):
                                                     readonly=False)
     mariwan_cash_release_rule = fields.Selection(related='company_id.mariwan_cash_release_rule', readonly=False)
     mariwan_cash_advance_percent = fields.Float(related='company_id.mariwan_cash_advance_percent', readonly=False)
+    mariwan_deliver_on_invoice = fields.Boolean(related='company_id.mariwan_deliver_on_invoice', readonly=False)

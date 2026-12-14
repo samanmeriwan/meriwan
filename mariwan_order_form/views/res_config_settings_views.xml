@@ -16,6 +16,9 @@
                             <field name="mariwan_cash_advance_percent" class="oe_inline"/> %
                         </div>
                     </setting>
+                    <setting string="Deliver stock on invoice" help="Posting a customer invoice delivers the invoiced quantities from stock (cash sales once paid)">
+                        <field name="mariwan_deliver_on_invoice"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

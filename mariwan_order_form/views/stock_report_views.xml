@@ -18,12 +18,28 @@
                 <separator/>
             </filter>
             <filter name="real_stock_negative" position="after">
+                <filter name="mariwan_out_of_stock" string="Out of Stock" domain="[('mariwan_out_of_stock', '=', True)]"/>
                 <filter name="mariwan_below_min" string="Below Minimum Stock" domain="[('mariwan_below_min', '=', True)]"/>
             </filter>
             <!-- The categories are listed under each vendor: the separate Category section is replaced -->
             <xpath expr="//searchpanel/field[@name='categ_id']" position="replace">
                 <field name="mariwan_stock_group_id" string="Vendor" icon="local_shipping" enable_counters="1" expand="1" depth="2"/>
             </xpath>
+        </field>
+    </record>
+
+    <!-- Client request: a part number that ran out of stock is shown in red -->
+    <record id="product_product_stock_tree_mariwan" model="ir.ui.view">
+        <field name="name">product.product.stock.list.mariwan</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="decoration-danger">mariwan_out_of_stock</attribute>
+            </list>
+            <field name="display_name" position="before">
+                <field name="mariwan_out_of_stock" column_invisible="True"/>
+            </field>
         </field>
     </record>
 </odoo>

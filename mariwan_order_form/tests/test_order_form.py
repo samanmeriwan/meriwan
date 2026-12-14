@@ -305,10 +305,70 @@ class TestMariwanOrderForm(TransactionCase):
         self.env['account.payment.register'].with_context(
             active_model='account.move', active_ids=invoice.ids).create({})._create_payments()
         self.assertTrue(order.mariwan_delivery_released)
-        picking.button_validate()
+        # Invoiced and paid: the delivery is validated automatically (client request)
         self.assertEqual(picking.state, 'done')
         form._update_progress()
         self.assertEqual(form.state, 'closed')
+
+    def test_invoice_delivers_stock(self):
+        """Client request: posting the invoice takes the invoiced quantity out of stock."""
+        order = self.env['sale.order'].create({'partner_id': self.other_customer.id, 'order_line': [Command.create({
+            'product_id': self.product.id, 'product_uom_qty': 4, 'price_unit': 300.0, 'tax_ids': [Command.clear()]})]})
+        order.action_confirm()
+        delivery = order.picking_ids
+        invoice = order._create_invoices()
+        invoice.invoice_line_ids.quantity = 3
+        invoice.action_post()
+        self.assertEqual(delivery.state, 'done')
+        self.assertEqual(delivery.move_ids.quantity, 3)
+        self.assertEqual(order.order_line.qty_delivered, 3)
+        self.assertEqual(self.product.qty_available, 7)
+        backorder = order.picking_ids - delivery
+        self.assertEqual((backorder.state, backorder.move_ids.product_uom_qty), ('assigned', 1))
+        # Invoicing more than the stock: what is in stock is delivered, the rest is reported on the order
+        big = self.env['sale.order'].create({'partner_id': self.other_customer.id, 'order_line': [Command.create({
+            'product_id': self.product.id, 'product_uom_qty': 9, 'price_unit': 300.0, 'tax_ids': [Command.clear()]})]})
+        big.action_confirm()
+        big._create_invoices().action_post()
+        self.assertEqual(big.order_line.qty_delivered, 6)
+        self.assertEqual(self.product.qty_available, 1, "1 unit stays reserved for the first order's backorder")
+        self.assertTrue(big.message_ids.filtered(lambda m: 'not in stock' in (m.body or '')))
+        # The setting can be turned off
+        self.company.mariwan_deliver_on_invoice = False
+        backorder_invoice = order._create_invoices()
+        backorder_invoice.action_post()
+        self.assertEqual(backorder.state, 'assigned')
+
+    def test_out_of_stock_alert(self):
+        manager = self.env['res.users'].create({
+            'name': 'Stock Manager', 'login': 'stock_manager_oos_test',
+            'group_ids': [Command.set(self.env.ref('stock.group_stock_manager').ids)]})
+        product = self.env['product.product'].create({'name': 'Rotor X', 'is_storable': True})
+        self.assertFalse(product.mariwan_out_of_stock, "Never had stock: not flagged")
+        self.env['stock.quant']._update_available_quantity(product, self.stock_location, 2.0)
+        order = self.env['sale.order'].create({'partner_id': self.other_customer.id, 'order_line': [Command.create({
+            'product_id': product.id, 'product_uom_qty': 2, 'price_unit': 10.0, 'tax_ids': [Command.clear()]})]})
+        order.action_confirm()
+        order.picking_ids.move_ids.picked = True
+        order.picking_ids.button_validate()
+        self.env.invalidate_all()
+        self.assertTrue(product.mariwan_out_of_stock)
+        self.assertIn(product, self.env['product.product'].search([('mariwan_out_of_stock', '=', True)]))
+        alerts = product.product_tmpl_id.activity_ids.filtered(lambda a: a.summary == 'Out of stock')
+        self.assertIn(manager, alerts.user_id)
+        # Back in stock: the alert is closed
+        receipt = self.env['stock.picking'].create({
+            'picking_type_id': self.warehouse.in_type_id.id, 'partner_id': self.vendor.id,
+            'move_ids': [Command.create({'product_id': product.id, 'product_uom_qty': 5,
+                                         'location_id': self.env.ref('stock.stock_location_suppliers').id,
+                                         'location_dest_id': self.stock_location.id})]})
+        receipt.action_confirm()
+        receipt.move_ids.quantity = 5
+        receipt.move_ids.picked = True
+        receipt.button_validate()
+        self.env.invalidate_all()
+        self.assertFalse(product.mariwan_out_of_stock)
+        self.assertFalse(product.product_tmpl_id.activity_ids.filtered(lambda a: a.summary == 'Out of stock'))
 
     def test_payment_logged_on_invoice(self):
         invoice = self.env['account.move'].create({
