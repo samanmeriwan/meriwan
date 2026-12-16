@@ -339,6 +339,11 @@ class TestMariwanOrderForm(TransactionCase):
         backorder_invoice.action_post()
         self.assertEqual(backorder.state, 'assigned')
 
+    def test_hs_code_kept_on_create(self):
+        """Product import / form: the HS code (stored on the variant) is kept when the product is created."""
+        template = self.env['product.template'].create({'name': 'Disc HS', 'hs_code': '8708.30'})
+        self.assertEqual((template.hs_code, template.product_variant_id.hs_code), ('8708.30', '8708.30'))
+
     def test_out_of_stock_alert(self):
         manager = self.env['res.users'].create({
             'name': 'Stock Manager', 'login': 'stock_manager_oos_test',

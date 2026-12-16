@@ -68,6 +68,11 @@ class ProductTemplate(models.Model):
                 item.create({'pricelist_id': pricelist.id, 'applied_on': '1_product', 'product_tmpl_id': product.id,
                              'compute_price': 'fixed', 'fixed_price': price})
 
+    def _get_related_fields_variant_template(self):
+        # HS code / origin are stored on the variant: also keep them when a product is created
+        # (form or import), when the variant does not exist yet.
+        return super()._get_related_fields_variant_template() + ['hs_code', 'country_of_origin']
+
     def _compute_mariwan_below_min(self):
         for product in self:
             product.mariwan_below_min = bool(product.mariwan_min_stock) and product.qty_available < product.mariwan_min_stock
