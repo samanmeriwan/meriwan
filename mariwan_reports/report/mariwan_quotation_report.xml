@@ -14,8 +14,8 @@
             <t t-call="mariwan_reports.mariwan_client_style"/>
             <div class="page mw-doc"><div class="mw-frame"><div class="mw-card">
                 <t t-if="is_pro_forma">
-                    <t t-set="title" t-value="'PROFORMA INVOICE'"/>
-                    <t t-set="number_label" t-value="'Proforma Number'"/>
+                    <t t-set="title" t-value="'INVOICE'"/>
+                    <t t-set="number_label" t-value="'Order Number'"/>
                 </t>
                 <t t-elif="o.state in ('draft', 'sent')">
                     <t t-set="title" t-value="'QUOTATION'"/>
