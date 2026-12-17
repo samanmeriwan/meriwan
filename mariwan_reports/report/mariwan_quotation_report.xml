@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client request: quotation / sales order / pro-forma invoice in the same format as the
+         client invoice (logo + company + document box, Bill To / Ship To, P.O. / F.O.B. /
+         Salesperson / HS code / Terms, part table, yellow footer). No signature or stamp. -->
+    <template id="report_mariwan_saleorder_document">
+        <t t-call="web.basic_layout">
+            <t t-set="o" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <t t-set="company" t-value="o.company_id"/>
+            <t t-set="lines" t-value="o.order_line.filtered(lambda l: not l.is_downpayment)"/>
+            <t t-set="products" t-value="lines.filtered(lambda l: not l.display_type)"/>
+            <t t-set="hs_codes" t-value="', '.join(sorted(set(c for c in products.product_id.mapped('hs_code') if c)))"/>
+            <t t-set="foreign" t-value="o.currency_id != company.currency_id"/>
+            <t t-call="mariwan_reports.mariwan_client_style"/>
+            <div class="page mw-doc"><div class="mw-frame"><div class="mw-card">
+                <t t-if="is_pro_forma">
+                    <t t-set="title" t-value="'PROFORMA INVOICE'"/>
+                    <t t-set="number_label" t-value="'Proforma Number'"/>
+                </t>
+                <t t-elif="o.state in ('draft', 'sent')">
+                    <t t-set="title" t-value="'QUOTATION'"/>
+                    <t t-set="number_label" t-value="'Quotation Number'"/>
+                </t>
+                <t t-else="">
+                    <t t-set="title" t-value="'SALES ORDER'"/>
+                    <t t-set="number_label" t-value="'Order Number'"/>
+                </t>
+                <t t-set="rows" t-value="[
+                    ('Date', o.date_order and o.date_order.strftime('%d-%b-%Y')),
+                    (number_label, o.name),
+                    ('HS-CODE', hs_codes)] + ([('Valid Until', o.validity_date.strftime('%d-%b-%Y'))] if o.validity_date and o.state in ('draft', 'sent') else [])"/>
+                <t t-call="mariwan_reports.mariwan_client_header"/>
+                <t t-set="show_phone" t-value="True"/>
+                <t t-set="bill_label" t-value="'Bill To:'"/>
+                <t t-set="bill_partner" t-value="o.partner_invoice_id or o.partner_id"/>
+                <t t-set="ship_label" t-value="'Ship To:'"/>
+                <t t-set="ship_partner" t-value="o.partner_shipping_id or o.partner_id"/>
+                <t t-call="mariwan_reports.mariwan_client_addresses"/>
+                <table class="mw-grid o_ignore_layout_styling">
+                    <tr><th style="width: 20%;">P.O. NUMBER</th><th style="width: 20%;">F.O.B.</th><th style="width: 20%;">SALESPERSON</th><th style="width: 20%;">H.S. CODE</th><th style="width: 20%;">TERMS</th></tr>
+                    <tr>
+                        <td t-out="o.client_order_ref or ''"/>
+                        <td t-out="o.incoterm_location or o.incoterm.code or 'Other'"/>
+                        <td t-out="o.user_id.name or ''"/>
+                        <td t-out="hs_codes"/>
+                        <td t-out="o.payment_term_id.name or ''"/>
+                    </tr>
+                </table>
+                <table class="mw-grid o_ignore_layout_styling">
+                    <tr><th style="width: 18%;">PART NUMBER</th><th style="width: 40%;">DESCRIPTION</th><th style="width: 12%;">QUANTITY</th><th style="width: 12%;">UNIT PRICE</th><th style="width: 18%;">EXTENDED PRICE</th></tr>
+                    <t t-foreach="lines" t-as="line">
+                        <tr t-if="line.display_type == 'line_section'">
+                            <td colspan="5" style="text-align: left; font-weight: bold;" t-out="line.name"/>
+                        </tr>
+                        <tr t-elif="line.display_type">
+                            <td colspan="5" style="text-align: left; font-style: italic;" t-out="line.name"/>
+                        </tr>
+                        <tr t-else="">
+                            <t t-set="code" t-value="line.product_id.default_code"/>
+                            <td t-out="code or ''"/>
+                            <td t-out="line.product_id.name or line.name"/>
+                            <td t-out="'%g' % line.product_uom_qty"/>
+                            <td t-out="'{:,.2f}'.format(line.price_unit)"/>
+                            <td t-out="'{:,.2f}'.format(line.price_subtotal)"/>
+                        </tr>
+                    </t>
+                </table>
+                <table class="mw-grid o_ignore_layout_styling">
+                    <tr>
+                        <td class="mw-yellow" style="width: 79%;">No adjustments allowed for short shipments unless notified within 24 hrs</td>
+                        <td class="mw-yellow mw-label" style="width: 11%; text-align: left;">TOTAL</td>
+                        <td class="mw-yellow" style="width: 10%; text-align: right; vertical-align: middle;"><span t-out="'{:,.2f}'.format(o.amount_untaxed)"/></td>
+                    </tr>
+                    <tr>
+                        <td class="mw-yellow">All returns subject to 15% handling charge</td>
+                        <td class="mw-yellow"/>
+                        <td class="mw-yellow"/>
+                    </tr>
+                    <tr>
+                        <td class="mw-yellow">Goods must not be returned without our authorization</td>
+                        <td class="mw-yellow mw-label" style="text-align: left;">FINAL</td>
+                        <td class="mw-yellow mw-label" style="text-align: right;">
+                            <span t-out="'{:,.2f}'.format(o.amount_total)"/>
+                            <t t-if="foreign"> <span t-out="o.currency_id.name"/></t></td>
+                    </tr>
+                </table>
+                <p t-if="o.note and not is_html_empty(o.note)" style="margin-top: 10px;" t-out="o.note"/>
+            </div></div></div>
+        </t>
+    </template>
+
+    <template id="report_mariwan_saleorder">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="mariwan_reports.report_mariwan_saleorder_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_mariwan_saleorder_pro_forma">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="mariwan_reports.report_mariwan_saleorder_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- The standard Print > Quotation / Order and PRO-FORMA Invoice (also used when emailing) -->
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="report_name">mariwan_reports.report_mariwan_saleorder</field>
+        <field name="paperformat_id" ref="paperformat_mariwan_client"/>
+    </record>
+    <record id="sale.action_report_pro_forma_invoice" model="ir.actions.report">
+        <field name="report_name">mariwan_reports.report_mariwan_saleorder_pro_forma</field>
+        <field name="paperformat_id" ref="paperformat_mariwan_client"/>
+    </record>
+</odoo>

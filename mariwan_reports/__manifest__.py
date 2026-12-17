@@ -1,6 +1,6 @@
 {
     'name': 'Mariwan - Document Templates',
-    'version': '20.0.1.1.2',
+    'version': '20.0.1.1.3',
     'category': 'Sales/Sales',
     'summary': 'Mariwan print and email templates: Order Form, reservation confirmation, '
                'drop-ship vendor instruction, landed cost sheet, No VAT additions to standard documents',
@@ -14,7 +14,7 @@ statement); this module only adds what Mariwan needs on them:
 * Order Form print and reservation confirmation (new)
 * Drop-ship delivery instruction to the vendor (new)
 * Landed cost sheet with approval box (new)
-* Quotation / sales order: company header on the first page only, Order Form reference, payment type, tentative delivery and reservation per line
+* Quotation / sales order / pro-forma: same client format as the invoice, no signature or stamp, payment type, tentative delivery and reservation per line
 * Invoice: Order Form reference, cash / credit, amount in words (standard option enabled)
 * Delivery note: receiver name, signature, stamp and condition remarks
 * Purchase order: shipment details, delivery type, AED equivalent, authorised signature
@@ -30,6 +30,7 @@ statement); this module only adds what Mariwan needs on them:
         'report/standard_report_inherit.xml',
         'report/mariwan_client_documents.xml',
         'report/first_page_header_layout.xml',
+        'report/mariwan_quotation_report.xml',
         'data/mail_template_data.xml',
         'data/spreadsheet_dashboard_data.xml',
     ],

@@ -60,10 +60,4 @@
         </xpath>
     </template>
 
-    <record id="sale.action_report_saleorder" model="ir.actions.report">
-        <field name="paperformat_id" ref="paperformat_mariwan_first_page_header"/>
-    </record>
-    <record id="sale.action_report_pro_forma_invoice" model="ir.actions.report">
-        <field name="paperformat_id" ref="paperformat_mariwan_first_page_header"/>
-    </record>
 </odoo>
