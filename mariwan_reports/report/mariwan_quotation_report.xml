@@ -67,9 +67,9 @@
                 </table>
                 <table class="mw-grid o_ignore_layout_styling">
                     <tr>
-                        <td class="mw-yellow" style="width: 79%;">No adjustments allowed for short shipments unless notified within 24 hrs</td>
-                        <td class="mw-yellow mw-label" style="width: 11%; text-align: left;">TOTAL</td>
-                        <td class="mw-yellow" style="width: 10%; text-align: right; vertical-align: middle;"><span t-out="'{:,.2f}'.format(o.amount_untaxed)"/></td>
+                        <td class="mw-yellow" style="width: 70%;">No adjustments allowed for short shipments unless notified within 24 hrs</td>
+                        <td class="mw-yellow mw-label" style="width: 12%; text-align: left;">TOTAL</td>
+                        <td class="mw-yellow" style="width: 18%; text-align: right; vertical-align: middle; white-space: nowrap;"><span t-out="'{:,.2f}'.format(o.amount_untaxed)"/></td>
                     </tr>
                     <tr>
                         <td class="mw-yellow">All returns subject to 15% handling charge</td>
@@ -79,7 +79,7 @@
                     <tr>
                         <td class="mw-yellow">Goods must not be returned without our authorization</td>
                         <td class="mw-yellow mw-label" style="text-align: left;">FINAL</td>
-                        <td class="mw-yellow mw-label" style="text-align: right;">
+                        <td class="mw-yellow mw-label" style="text-align: right; white-space: nowrap;">
                             <span t-out="'{:,.2f}'.format(o.amount_total)"/>
                             <t t-if="foreign"> <span t-out="o.currency_id.name"/></t></td>
                     </tr>
