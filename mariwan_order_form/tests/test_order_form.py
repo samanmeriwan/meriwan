@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase, tagged
 
 
@@ -343,6 +343,15 @@ class TestMariwanOrderForm(TransactionCase):
         """Product import / form: the HS code (stored on the variant) is kept when the product is created."""
         template = self.env['product.template'].create({'name': 'Disc HS', 'hs_code': '8708.30'})
         self.assertEqual((template.hs_code, template.product_variant_id.hs_code), ('8708.30', '8708.30'))
+
+    def test_duplicate_part_number_blocked(self):
+        """Re-importing a product file must not create a second product with the same part number."""
+        self.env['product.template'].create({'name': 'Pad A', 'default_code': 'DUP-001'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['product.template'].create({'name': 'Pad A again', 'default_code': 'DUP-001'})
+        archived = self.env['product.template'].create({'name': 'Old pad', 'default_code': 'DUP-002', 'active': False})
+        self.env['product.template'].create({'name': 'New pad', 'default_code': 'DUP-002'})
+        self.assertFalse(archived.active)
 
     def test_out_of_stock_alert(self):
         manager = self.env['res.users'].create({

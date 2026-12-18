@@ -1,5 +1,5 @@
-from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 from .mariwan_order_form_line import FULFILMENT_TYPES
 
@@ -122,6 +122,26 @@ class ProductTemplate(models.Model):
             elif open_alerts:
                 open_alerts.action_feedback(feedback=self.env._(
                     "Back in stock: %s", product.uom_id.round(product.qty_available)))
+
+
+class ProductProduct(models.Model):
+    _inherit = 'product.product'
+
+    @api.constrains('default_code', 'company_id', 'active')
+    def _check_mariwan_unique_default_code(self):
+        """A part number may exist only once, so re-importing a product file
+        fails with a clear message instead of creating duplicate products."""
+        for product in self.filtered(lambda p: p.active and p.default_code):
+            domain = [('id', '!=', product.id), ('default_code', '=', product.default_code)]
+            if product.company_id:
+                domain += [('company_id', 'in', [False, product.company_id.id])]
+            other = self.sudo().search(domain, limit=1)
+            if other:
+                raise ValidationError(self.env._(
+                    "Internal Reference %(code)s already exists (%(product)s). "
+                    "To update existing products, export them first and import with the ID column, "
+                    "or edit the product directly.",
+                    code=product.default_code, product=other.display_name))
 
 
 class ProductCategory(models.Model):
