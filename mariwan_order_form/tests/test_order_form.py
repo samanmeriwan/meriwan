@@ -355,19 +355,24 @@ class TestMariwanOrderForm(TransactionCase):
 
     def test_product_import_updates_and_sets_stock(self):
         """Re-importing the product sheet with a Stock Quantity column skips existing products
-        (no duplicate, details unchanged), creates new ones and sets the quantity on hand."""
+        (no duplicate; filled cells are written, empty cells kept), creates new ones and sets the quantity on hand."""
         existing = self.env['product.template'].create({
             'name': 'Pad Old', 'default_code': 'IMP-001', 'is_storable': True, 'list_price': 175.0})
         Template = self.env['product.template'].with_context(import_file=True)
         result = Template.load(
             ['default_code', 'name', 'list_price', 'is_storable', 'mariwan_import_qty'],
-            [['IMP-001', 'Pad New Name', '', 'True', '24'],
+            [['IMP-001', '', '', 'True', '24'],
+             ['IMP-004', 'Disc Old', '', 'True', ''],
              ['IMP-002', 'Brand New Pad', '50', 'True', '7'],
              ['IMP-003', 'No Stock Pad', '10', 'True', '']])
         self.assertFalse([m for m in result['messages'] if m['type'] == 'error'], result['messages'])
         self.assertEqual(self.env['product.template'].search_count([('default_code', '=', 'IMP-001')]), 1)
-        self.assertEqual(existing.name, 'Pad Old', "Existing product is not changed")
-        self.assertEqual(existing.list_price, 175.0, "Existing product is not changed")
+        self.assertEqual(existing.name, 'Pad Old', "Empty name cell keeps the name")
+        self.assertEqual(existing.list_price, 175.0, "Empty price cell keeps the price")
+        price_update = Template.load(['default_code', 'list_price'], [['IMP-001', '199']])
+        self.assertFalse(price_update['messages'])
+        self.assertEqual(existing.list_price, 199.0, "Filled price updates the existing product")
+        self.assertEqual(self.env['product.template'].search_count([('default_code', '=', 'IMP-001')]), 1)
         self.assertEqual(existing.qty_available, 24)
         new = self.env['product.template'].search([('default_code', '=', 'IMP-002')])
         self.assertEqual((new.list_price, new.qty_available), (50.0, 7))

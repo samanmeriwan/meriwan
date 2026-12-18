@@ -140,7 +140,8 @@ class ProductTemplate(models.Model):
     @api.model
     def load(self, fields, data):
         """Product import by Internal Reference:
-        - a part number that already exists is skipped (not created again, not changed);
+        - a part number that already exists is not created again: only the cells filled in
+          for it are written, empty cells keep the current value (no wiped prices);
         - a new part number creates the product;
         - an optional 'Stock Quantity' column sets the quantity on hand."""
         if not self.env.context.get('import_file') or 'default_code' not in fields \
@@ -163,17 +164,30 @@ class ProductTemplate(models.Model):
         keep = [i for i, f in enumerate(fields) if f != 'mariwan_import_qty']
         ids, messages = [], []
 
-        def run(cols, rows):
-            result = super(ProductTemplate, self).load([fields[i] for i in cols], rows)
-            messages.extend(result.get('messages', []))
+        def run(cols, rows, dbid=None, offset=0):
+            names = [fields[i] for i in cols]
+            if dbid:
+                names.append('.id')
+                rows = [row + [str(dbid) if n == 0 else ''] for n, row in enumerate(rows)]
+            result = super(ProductTemplate, self).load(names, rows)
+            for message in result.get('messages', []):
+                message = dict(message)
+                if offset and 'rows' in message:
+                    message['rows'] = {k: v + offset for k, v in message['rows'].items()}
+                messages.append(message)
             ids.extend(result.get('ids') or [])
 
         new_rows, new_starts = [], []
         for (start, end), code in zip(spans, codes):
             rows = data[start:end]
             if code in existing:
-                # Already in Odoo: not created again and left unchanged (only its stock is taken).
-                ids.append(existing[code])
+                # Already in Odoo: not created again. Only the cells filled in for it are
+                # written (prices, name...); empty cells keep the current value.
+                cols = [i for i in keep if i != code_col and any((r[i] or '').strip() for r in rows)]
+                if cols:
+                    run(cols, [[r[i] for i in cols] for r in rows], dbid=existing[code], offset=start)
+                else:
+                    ids.append(existing[code])
             else:
                 new_starts.append(start)
                 new_rows.extend(rows)
