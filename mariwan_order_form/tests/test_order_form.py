@@ -353,6 +353,26 @@ class TestMariwanOrderForm(TransactionCase):
         self.env['product.template'].create({'name': 'New pad', 'default_code': 'DUP-002'})
         self.assertFalse(archived.active)
 
+    def test_product_import_updates_and_sets_stock(self):
+        """Re-importing the product sheet with a Stock Quantity column skips existing products
+        (no duplicate, details unchanged), creates new ones and sets the quantity on hand."""
+        existing = self.env['product.template'].create({
+            'name': 'Pad Old', 'default_code': 'IMP-001', 'is_storable': True, 'list_price': 175.0})
+        Template = self.env['product.template'].with_context(import_file=True)
+        result = Template.load(
+            ['default_code', 'name', 'list_price', 'is_storable', 'mariwan_import_qty'],
+            [['IMP-001', 'Pad New Name', '', 'True', '24'],
+             ['IMP-002', 'Brand New Pad', '50', 'True', '7'],
+             ['IMP-003', 'No Stock Pad', '10', 'True', '']])
+        self.assertFalse([m for m in result['messages'] if m['type'] == 'error'], result['messages'])
+        self.assertEqual(self.env['product.template'].search_count([('default_code', '=', 'IMP-001')]), 1)
+        self.assertEqual(existing.name, 'Pad Old', "Existing product is not changed")
+        self.assertEqual(existing.list_price, 175.0, "Existing product is not changed")
+        self.assertEqual(existing.qty_available, 24)
+        new = self.env['product.template'].search([('default_code', '=', 'IMP-002')])
+        self.assertEqual((new.list_price, new.qty_available), (50.0, 7))
+        self.assertEqual(self.env['product.template'].search([('default_code', '=', 'IMP-003')]).qty_available, 0)
+
     def test_out_of_stock_alert(self):
         manager = self.env['res.users'].create({
             'name': 'Stock Manager', 'login': 'stock_manager_oos_test',

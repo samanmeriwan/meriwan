@@ -123,6 +123,107 @@ class ProductTemplate(models.Model):
                 open_alerts.action_feedback(feedback=self.env._(
                     "Back in stock: %s", product.uom_id.round(product.qty_available)))
 
+    # Product import: one sheet for new and existing products, plus the stock on hand.
+    mariwan_import_qty = fields.Float(
+        'Stock Quantity', digits='Product Unit', compute='_compute_mariwan_import_qty',
+        inverse='_inverse_mariwan_import_qty',
+        help="Import only: sets the quantity on hand in the main warehouse (WH/Stock).")
+
+    def _compute_mariwan_import_qty(self):
+        for product in self:
+            product.mariwan_import_qty = product.qty_available
+
+    def _inverse_mariwan_import_qty(self):
+        # The value is applied by load(); editing it elsewhere does nothing.
+        pass
+
+    @api.model
+    def load(self, fields, data):
+        """Product import by Internal Reference:
+        - a part number that already exists is skipped (not created again, not changed);
+        - a new part number creates the product;
+        - an optional 'Stock Quantity' column sets the quantity on hand."""
+        if not self.env.context.get('import_file') or 'default_code' not in fields \
+                or {'id', '.id'} & set(fields):
+            return super().load(fields, data)
+        code_col = fields.index('default_code')
+        qty_col = fields.index('mariwan_import_qty') if 'mariwan_import_qty' in fields else None
+
+        # Split the rows into records: a row with a part number starts a record,
+        # the rows below it without one (extra vendor lines) belong to it.
+        spans = []
+        for index, row in enumerate(data):
+            if (row[code_col] or '').strip() or not spans:
+                spans.append([index, index + 1])
+            else:
+                spans[-1][1] = index + 1
+        codes = [(data[start][code_col] or '').strip() for start, _end in spans]
+        existing = {p.default_code: p.id for p in self.search([('default_code', 'in', [c for c in codes if c])])}
+
+        keep = [i for i, f in enumerate(fields) if f != 'mariwan_import_qty']
+        ids, messages = [], []
+
+        def run(cols, rows):
+            result = super(ProductTemplate, self).load([fields[i] for i in cols], rows)
+            messages.extend(result.get('messages', []))
+            ids.extend(result.get('ids') or [])
+
+        new_rows, new_starts = [], []
+        for (start, end), code in zip(spans, codes):
+            rows = data[start:end]
+            if code in existing:
+                # Already in Odoo: not created again and left unchanged (only its stock is taken).
+                ids.append(existing[code])
+            else:
+                new_starts.append(start)
+                new_rows.extend(rows)
+        if new_rows:
+            # Row numbers of errors in new products: map back to the file rows.
+            before = len(messages)
+            run(keep, [[r[i] for i in keep] for r in new_rows])
+            if new_starts and len(new_starts) == len(new_rows):
+                for message in messages[before:]:
+                    if 'rows' in message and message['rows']['from'] < len(new_starts):
+                        message['rows'] = {k: new_starts[min(v, len(new_starts) - 1)]
+                                           for k, v in message['rows'].items()}
+
+        if qty_col is not None and not any(m.get('type') == 'error' for m in messages):
+            for (start, _end), code in zip(spans, codes):
+                value = (data[start][qty_col] or '').strip()
+                if not code or not value:
+                    continue
+                product = self.search([('default_code', '=', code)], limit=1)
+                error = product._mariwan_set_stock_quantity(value)
+                if error:
+                    messages.append({'type': 'error', 'rows': {'from': start, 'to': start},
+                                     'record': start, 'field': 'mariwan_import_qty', 'message': error})
+        if any(m.get('type') == 'error' for m in messages):
+            ids = False
+        return {'ids': ids, 'messages': messages, 'nextrow': 0}
+
+    def _mariwan_set_stock_quantity(self, value):
+        """Set the quantity on hand in the main warehouse; returns an error message or None."""
+        self.ensure_one()
+        try:
+            qty = float(value)
+        except ValueError:
+            return self.env._("Stock Quantity '%s' is not a number.", value)
+        if qty < 0:
+            return self.env._("Stock Quantity cannot be negative.")
+        if not self.is_storable:
+            return self.env._("%s does not track inventory, so it cannot have a stock quantity.", self.default_code)
+        company = self.company_id or self.env.company
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', company.id)], limit=1)
+        if not warehouse:
+            return self.env._("No warehouse found for %s.", company.name)
+        quant = self.env['stock.quant'].with_context(inventory_mode=True).create({
+            'product_id': self.product_variant_id.id,
+            'location_id': warehouse.lot_stock_id.id,
+            'inventory_quantity': qty,
+        })
+        quant.action_apply_inventory()
+        return None
+
 
 class ProductProduct(models.Model):
     _inherit = 'product.product'
