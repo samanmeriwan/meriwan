@@ -24,6 +24,23 @@ MARIWAN_ACCOUNTS = [
     ('account_employee_expense', '617000', 'Employee Expense', 'expense', False),
     ('account_transportation', '618000', 'Transportation Expense', 'expense', False),
     ('account_shipping_clearing', '619000', 'Shipping and Clearing Expense', 'expense', False),
+    ('account_pantry', '616100', 'Pantry Expense', 'expense', False),
+]
+
+# Default chart accounts the client did not ask for (not in "Chart of Accounts - Meriwan Dubai.xlsx")
+# and that no Odoo feature in use needs. Archived (never deleted) as long as nothing is posted on them.
+MARIWAN_UNUSED_ACCOUNTS = [
+    '101000', '101300', '110400', '110500', '121200', '122000', '131000', '132000', '141000',
+    '191000', '201000', '201100', '211100', '212000', '230100', '230200', '251000', '252000',
+    '291000', '302000', '611000', '961000', '962000',
+]
+
+# Company-paid expenses: "Paid by Company" -> pay from one of these journals. The payment
+# method posts straight to the journal's own bank / cash account, so the balance drops at once.
+MARIWAN_EXPENSE_JOURNALS = [
+    ('journal_bank_aed', 'payment_line_expense_bank_aed'),
+    ('journal_cash', 'payment_line_expense_cash'),
+    ('journal_petty_cash', 'payment_line_expense_petty_cash'),
 ]
 
 # Default chart accounts renamed to the client names: code -> (xmlid, name)
@@ -130,6 +147,69 @@ class ResCompany(models.Model):
         company._mariwan_setup_landed_cost_types()
         company._mariwan_setup_pricelists()
         company._mariwan_setup_vendor_vat()
+        company._mariwan_setup_expenses()
+        return True
+
+    def _mariwan_setup_expenses(self):
+        """Client feedback (Dec 2026): only the client's accounts (unused default accounts archived,
+        Pantry Expense added) and company-paid expenses paid from Bank (AED) / Cash / Petty Cash.
+        Runs on install and upgrade; never archives an account with entries."""
+        company = self.env.ref('base.main_company')
+        company = company.with_company(company)
+        if not company.chart_template:
+            return False
+        Account = self.env['account.account'].with_company(company)
+        for xmlid, code, name, account_type, reconcile in MARIWAN_ACCOUNTS:
+            if not company._mariwan_ref(xmlid):
+                account = company._mariwan_account(code) or Account.create({
+                    'code': code, 'name': name, 'account_type': account_type,
+                    'reconcile': reconcile, 'company_ids': [Command.link(company.id)],
+                })
+                company._mariwan_bind_xmlid(xmlid, account)
+
+        # Archive the default accounts the client does not use (kept if Odoo still points to them).
+        referenced = set()
+        for journal in self.env['account.journal'].with_context(active_test=False).search([('company_id', '=', company.id)]):
+            referenced.update((journal.default_account_id | journal.suspense_account_id
+                               | journal.profit_account_id | journal.loss_account_id).ids)
+        unused = Account.search([('code', 'in', MARIWAN_UNUSED_ACCOUNTS), ('company_ids', 'in', company.id)])
+        for account in unused.filtered(lambda a: not a.used and a.id not in referenced):
+            try:
+                with self.env.cr.savepoint():
+                    account.active = False
+            except Exception:  # noqa: BLE001 - an account Odoo still needs stays active
+                _logger.info("Account %s kept active (still needed by Odoo)", account.code)
+
+        # Journal entries one click away: Miscellaneous card (with "New Entry") on the Accounting
+        # dashboard. Once only, so a card hidden later in Odoo stays hidden.
+        params = self.env['ir.config_parameter'].sudo()
+        misc = company._mariwan_ref('journal_misc')
+        if misc and not params.get_bool('mariwan_config.misc_on_dashboard'):
+            misc.show_on_dashboard = True
+            params.set_bool('mariwan_config.misc_on_dashboard', True)
+
+        # Expenses "Paid by Company": pay from Bank (AED) / Cash / Petty Cash, posted straight
+        # to that bank / cash account so its balance drops at once.
+        if 'company_expense_allowed_payment_method_line_ids' not in company._fields:
+            return True
+        manual_out = self.env.ref('account.account_payment_method_manual_out')
+        lines = self.env['account.payment.method.line']
+        for journal_xmlid, line_xmlid in MARIWAN_EXPENSE_JOURNALS:
+            journal = company._mariwan_ref(journal_xmlid)
+            if not journal or not journal.default_account_id:
+                continue
+            line = company._mariwan_ref(line_xmlid)
+            if not line:
+                line = self.env['account.payment.method.line'].create({
+                    'name': 'Expense',
+                    'journal_id': journal.id,
+                    'payment_method_id': manual_out.id,
+                    'payment_account_id': journal.default_account_id.id,
+                })
+                company._mariwan_bind_xmlid(line_xmlid, line)
+            lines |= line
+        if lines and not company.company_expense_allowed_payment_method_line_ids:
+            company.company_expense_allowed_payment_method_line_ids = [Command.set(lines.ids)]
         return True
 
     def _mariwan_setup_vendor_vat(self):

@@ -9,4 +9,6 @@
     <function model="res.company" name="_mariwan_setup_payment_accounts" eval="[[]]"/>
     <!-- D3: not VAT registered; vendor VAT 5% is added to the cost (no VAT receivable) -->
     <function model="res.company" name="_mariwan_setup_vendor_vat" eval="[[]]"/>
+    <!-- Client feedback: client accounts only, Pantry Expense, expenses paid from Bank / Cash -->
+    <function model="res.company" name="_mariwan_setup_expenses" eval="[[]]"/>
 </odoo>
