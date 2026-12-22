@@ -35,6 +35,25 @@ MARIWAN_UNUSED_ACCOUNTS = [
     '291000', '302000', '611000', '961000', '962000',
 ]
 
+# Expense categories (Expenses app) -> expense account code: (xmlid, internal ref, name, account).
+# Odoo's own categories are referenced by their xmlid; the client ones are created.
+MARIWAN_EXPENSE_CATEGORIES = [
+    ('hr_expense.expense_product_meal', 'FOOD', 'Meals', '617000'),
+    ('hr_expense.expense_product_travel_accommodation', 'TRANS & ACC', 'Travel & Accommodation', '615000'),
+    ('hr_expense.expense_product_mileage', 'MIL', 'Mileage', '618000'),
+    ('hr_expense.expense_product_gift', 'GIFT', 'Gifts', '614000'),
+    ('hr_expense.expense_product_communication', 'COMM', 'Communication', '613000'),
+    ('hr_expense.product_product_no_cost', 'EXP_GEN', 'Expenses', '600000'),
+    ('mariwan_config.expense_pantry', 'PANTRY', 'Pantry', '616100'),
+    ('mariwan_config.expense_office_supplies', 'OFFICE', 'Office Supplies', '616000'),
+    ('mariwan_config.expense_rent', 'RENT', 'Rent', '612000'),
+    ('mariwan_config.expense_utilities', 'UTIL', 'Utilities', '613000'),
+    ('mariwan_config.expense_transportation', 'TRANSPORT', 'Transportation', '618000'),
+    ('mariwan_config.expense_shipping_clearing', 'SHIPPING', 'Shipping and Clearing', '619000'),
+    ('mariwan_config.expense_marketing', 'MARKETING', 'Marketing', '614000'),
+    ('mariwan_config.expense_employee', 'EMPLOYEE', 'Employee Expense', '617000'),
+]
+
 # Company-paid expenses: "Paid by Company" -> pay from one of these journals. The payment
 # method posts straight to the journal's own bank / cash account, so the balance drops at once.
 MARIWAN_EXPENSE_JOURNALS = [
@@ -235,6 +254,26 @@ class ResCompany(models.Model):
             lines |= line
         if lines and not company.company_expense_allowed_payment_method_line_ids:
             company.company_expense_allowed_payment_method_line_ids = [Command.set(lines.ids)]
+
+        # Expense categories, each posting to the client's own expense account
+        # (only set where no account was chosen in Odoo).
+        categ = self.env.ref('product.product_category_expenses', raise_if_not_found=False)
+        Product = self.env['product.product'].with_context(active_test=False)
+        for xmlid, ref, name, code in MARIWAN_EXPENSE_CATEGORIES:
+            product = self.env.ref(xmlid, raise_if_not_found=False)
+            if not product and xmlid.startswith(MODULE + '.'):
+                product = Product.search([('default_code', '=', ref), ('can_be_expensed', '=', True)], limit=1) \
+                    or Product.create({
+                        'name': name, 'default_code': ref, 'type': 'service', 'can_be_expensed': True,
+                        'sale_ok': False, 'purchase_ok': True, 'standard_price': 0.0, 'list_price': 0.0,
+                        **({'categ_id': categ.id} if categ else {}),
+                    })
+                company._mariwan_bind_xmlid(xmlid.split('.', 1)[1], product)
+            account = company._mariwan_account(code)
+            if product and account:
+                template = product.product_tmpl_id.with_company(company)
+                if not template.property_account_expense_id:
+                    template.property_account_expense_id = account
         return True
 
     def _mariwan_setup_vendor_vat(self):
