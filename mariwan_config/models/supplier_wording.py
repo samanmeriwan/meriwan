@@ -25,7 +25,7 @@ class Base(models.AbstractModel):
             for key in ('string', 'help'):
                 if key in desc:
                     desc[key] = _supplier(desc[key])
-            if isinstance(desc.get('selection'), list):
+            if isinstance(desc.get('selection'), (list, tuple)):
                 desc['selection'] = [(value, _supplier(label)) for value, label in desc['selection']]
         return res
 
