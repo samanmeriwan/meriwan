@@ -188,6 +188,31 @@ class ResCompany(models.Model):
             misc.show_on_dashboard = True
             params.set_bool('mariwan_config.misc_on_dashboard', True)
 
+        # Client: dashboard in the order Invoices, Bills, Journal Entries, Bank, Cash, Petty Cash;
+        # cards Meriwan does not use (empty sample journal, VAT returns) hidden. Once only.
+        if not params.get_bool('mariwan_config.dashboard_order'):
+            if misc and misc.name == 'Miscellaneous':
+                misc.name = 'Journal Entries'
+            for seq, xmlid in enumerate(('journal_customer_invoices', 'journal_vendor_bills', 'journal_misc',
+                                         'journal_bank_aed', 'journal_cash', 'journal_petty_cash',
+                                         'journal_bank_usd'), start=1):
+                journal = company._mariwan_ref(xmlid)
+                if journal:
+                    journal.sequence = seq
+            Journal = self.env['account.journal']
+            for code in ('SAMPL_P', 'TAX'):
+                journal = Journal.search([('company_id', '=', company.id), ('code', '=', code)])
+                if journal and not self.env['account.move'].search_count([('journal_id', 'in', journal.ids)], limit=1):
+                    journal.show_on_dashboard = False
+            params.set_bool('mariwan_config.dashboard_order', True)
+
+        # Client: suppliers, not vendors (dashboard card). Once only.
+        bills = company._mariwan_ref('journal_vendor_bills')
+        if bills and not params.get_bool('mariwan_config.supplier_names'):
+            if bills.name == 'Vendor Bills':
+                bills.name = 'Supplier Bills'
+            params.set_bool('mariwan_config.supplier_names', True)
+
         # Expenses "Paid by Company": pay from Bank (AED) / Cash / Petty Cash, posted straight
         # to that bank / cash account so its balance drops at once.
         if 'company_expense_allowed_payment_method_line_ids' not in company._fields:

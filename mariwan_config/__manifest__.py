@@ -1,6 +1,6 @@
 {
     'name': 'Mariwan - UAE Company Configuration',
-    'version': '20.0.1.0.6',
+    'version': '20.0.1.0.9',
     'category': 'Accounting/Localizations',
     'summary': 'Mariwan Trading Ltd: UAE company, AED, No VAT, chart of accounts, journals, warehouse and inventory setup',
     'description': """
@@ -44,6 +44,8 @@ Settings > Technical > Mariwan > Re-apply configuration):
         'data/company_data.xml',
         'data/stock_scrap_reason_data.xml',
         'data/account_dashboard_data.xml',
+        'views/account_move_views.xml',
+        'data/supplier_names_data.xml',
     ],
     'post_init_hook': 'post_init_hook',
     'installable': True,

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client: Meriwan works with suppliers, not "vendors". -->
+    <record id="account.menu_finance_payables" model="ir.ui.menu">
+        <field name="name">Suppliers</field>
+    </record>
+    <record id="account.menu_account_supplier" model="ir.ui.menu">
+        <field name="name">Suppliers</field>
+    </record>
+    <record id="account.res_partner_action_supplier" model="ir.actions.act_window">
+        <field name="name">Suppliers</field>
+    </record>
+    <record id="purchase.menu_procurement_management_supplier_name" model="ir.ui.menu">
+        <field name="name">Suppliers</field>
+    </record>
+    <record id="purchase.menu_product_pricelist_action2_purchase" model="ir.ui.menu">
+        <field name="name">Supplier Pricelists</field>
+    </record>
+</odoo>
